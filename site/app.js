@@ -173,6 +173,18 @@ const I18N = {
     axisMid: '% de los tuits con lado que va a la derecha',
     axisRight: 'todo a la derecha ▶',
     axisYTitle: (periodo) => `Tuits que benefician o perjudican a un partido · ${periodo}`,
+    mapaTitulo: (n) => `Hacia dónde se inclinan ${n} medios españoles en X`,
+    mapaTituloP: (p, n) => `Cómo tratan ${n} medios españoles ${alP(p)} en X`,
+    cuadIzq: 'Más a la izquierda',
+    cuadDer: 'Más a la derecha',
+    cuadIzqP: (p) => `En contra ${delP(p)}`,
+    cuadDerP: (p) => `A favor ${delP(p)}`,
+    cuadSobre: 'por encima de la mediana',
+    cuadBajo: 'por debajo de la mediana',
+    mapaMediana: (n) => `mediana: ${n}`,
+    mapaFuente: (desde, hasta) => `Fuente: tuits de cuentas de medios en X, muestra de hasta 100 por medio y mes (TwitterAPI.io), de ${desde} a ${hasta}, clasificados con IA.`,
+    mapaMetodo: 'Posición: de cada 10 tuits con lado claro, cuántos van a la derecha. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».',
+    mapaMetodoP: (p) => `Posición: de cada 10 tuits sobre ${elP(p)} que toman partido, cuántos lo favorecen. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».`,
     zonaMuyIzq: 'muy a la izquierda',
     zonaIzq: 'a la izquierda',
     zonaEq: 'equilibrio',
@@ -481,6 +493,18 @@ const I18N = {
     axisMid: '% of tweets with clear side going right',
     axisRight: 'all to the right ▶',
     axisYTitle: (periodo) => `Tweets that benefit or harm a party · ${periodo}`,
+    mapaTitulo: (n) => `Which way ${n} Spanish outlets lean on X`,
+    mapaTituloP: (p, n) => `How ${n} Spanish outlets treat ${p} on X`,
+    cuadIzq: 'Leans left',
+    cuadDer: 'Leans right',
+    cuadIzqP: (p) => `Against ${p}`,
+    cuadDerP: (p) => `In favour of ${p}`,
+    cuadSobre: 'above the median',
+    cuadBajo: 'below the median',
+    mapaMediana: (n) => `median: ${n}`,
+    mapaFuente: (desde, hasta) => `Source: tweets from media accounts on X, sample of up to 100 per outlet and month (TwitterAPI.io), ${desde} to ${hasta}, classified with AI.`,
+    mapaMetodo: 'Position: out of every 10 tweets with a clear side, how many go right. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.',
+    mapaMetodoP: (p) => `Position: out of every 10 tweets about ${p} that take sides, how many favour it. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.`,
     zonaMuyIzq: 'far left',
     zonaIzq: 'left',
     zonaEq: 'balanced',
@@ -1955,7 +1979,9 @@ function objetivoDescarga(clave) {
     // en la historia el recuadro del mapa se estira para llenar la pantalla: se recorta a lo que ocupa el dibujo
     const nodo = $('.panel-mapa .chart-wrap'), svg = $('#mapa');
     const alto = Math.ceil(svg.getBoundingClientRect().bottom - nodo.getBoundingClientRect().top + parseFloat(getComputedStyle(nodo).paddingBottom) + 2);
-    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: ($('#mapa-resumen') || {}).textContent || '' };
+    // si el gráfico ya lleva título, subtítulo y fuente dentro, la imagen no repite cabecera
+    const propia = !!svg.querySelector('.cab');
+    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: propia ? '' : `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: propia ? '' : ($('#mapa-resumen') || {}).textContent || '' };
   }
   if (clave === 'tendencias') return { nodo: $('.td-wrap'), nombre: `medios-tendencias-${limpio(TD.medida)}-${limpio(TD.sub)}-${TD.gran}.png`, titulo: t('tdTitulo'), sub: tdTit() };
   if (clave === 'td-tabla') return { nodo: $('#td-tabla'), nombre: `medios-tendencias-tabla-${limpio(TD.medida)}-${limpio(TD.sub)}.png`, titulo: `${t('tdTitulo')} · ${t('tdTablaTitulo')}`, sub: tdTit() };
@@ -2803,8 +2829,13 @@ function renderMapa() {
   const fuera = total - dibujados;
   const fueraCorte = totalUniverso - total;
 
-  const { W, H, pw, ph } = lienzoMapa();
-  const M = { t: 46, r: 54, b: 66, l: 82 };
+  const lienzo = lienzoMapa();
+  const { W, pw, ph } = lienzo;
+  // fuera de la historia el gráfico lleva su propio título, subtítulo y fuente, como una
+  // pieza que se entiende sola; dentro de la escena la tarjeta del relato ya da ese contexto
+  const conCab = !pw;
+  const H = conCab ? lienzo.H + 160 : lienzo.H;
+  const M = { t: conCab ? 112 : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
   const escala = maxYMapa(tray, nodos), yMax = escala.tope;
   maxTamMapa = maxVar(mapaTam);
   const lista = Array.from({ length: escala.tramos + 1 }, (_, i) => +(escala.paso * i).toPrecision(12));
@@ -2839,7 +2870,54 @@ function renderMapa() {
   });
   const tituloPeriodo = periodoTxt()[mapaPeriodo] || mapaPeriodo;
   const tituloY = mapaEjeY === 'con_lado' ? tm('axisYTitle', tituloPeriodo) : t('varTitulo', mapaEjeY, mapaPartido, tituloPeriodo);
-  g += `<text class="tit" x="${M.l}" y="18">${tituloY}</text>`;
+  // título del eje vertical, girado junto a su escala
+  const yMedioEje = (M.t + H - M.b) / 2;
+  g += `<text class="tit eje-y" x="18" y="${yMedioEje.toFixed(1)}" text-anchor="middle" transform="rotate(-90 18 ${yMedioEje.toFixed(1)})">${tituloY} ↑</text>`;
+  // cuadrantes: la mitad del eje horizontal y la mediana del vertical entre los medios dibujados
+  const ysCuad = nodos.filter(n => mapaSerie !== 'ambas' || n.serie === 'publicado').map(n => n.y).sort((a, b) => a - b);
+  const conCuad = !tray && ysCuad.length >= 4;
+  const cajasFijas = [];
+  if (conCuad) {
+    const med = ysCuad.length % 2 ? ysCuad[(ysCuad.length - 1) / 2] : (ysCuad[ysCuad.length / 2 - 1] + ysCuad[ysCuad.length / 2]) / 2;
+    const ym = py(med);
+    g += `<line class="mediana" x1="${M.l}" x2="${W - M.r}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}"></line>`;
+    // los rótulos fijos buscan un hueco libre de burbujas dentro de su zona
+    const circs = nodos.map(n => ({ x: px(n.p), y: py(n.y), r: radioDe(n.d) }));
+    const libre = k => !circs.some(c => {
+      const qx = Math.max(k.x, Math.min(c.x, k.x + k.w)), qy = Math.max(k.y, Math.min(c.y, k.y + k.h));
+      return Math.hypot(qx - c.x, qy - c.y) < c.r + 3;
+    });
+    const txtMed = t('mapaMediana', nf(Math.round(med))), wMed = txtMed.length * 6.4 + 4;
+    const xsMed = [W - M.r - 6, M.l + 6 + wMed, px(50) - 8, px(50) + 8 + wMed, px(25) + wMed / 2, px(75) + wMed / 2];
+    const xMed = xsMed.find(x => libre({ x: x - wMed, y: ym - 17, w: wMed, h: 14 })) ?? xsMed[0];
+    g += `<text class="mediana-txt" x="${xMed.toFixed(1)}" y="${(ym - 6).toFixed(1)}" text-anchor="end">${txtMed}</text>`;
+    cajasFijas.push({ x: xMed - wMed, y: ym - 17, w: wMed, h: 14 });
+    const lados = mapaPartido ? [t('cuadIzqP', mapaPartido), t('cuadDerP', mapaPartido)] : [t('cuadIzq'), t('cuadDer')];
+    const esquinas = [
+      [M.l + 10, M.t + 20, 'start', lados[0], t('cuadSobre')],
+      [W - M.r - 10, M.t + 20, 'end', lados[1], t('cuadSobre')],
+      [M.l + 10, H - M.b - 24, 'start', lados[0], t('cuadBajo')],
+      [W - M.r - 10, H - M.b - 24, 'end', lados[1], t('cuadBajo')],
+    ];
+    esquinas.forEach(([x0, y0, ancla, a, b], i) => {
+      const w = Math.max(a.length * 7, b.length * 6.2) + 6;
+      const caja = (x, y) => ({ x: ancla === 'start' ? x - 3 : x - w + 3, y: y - 13, w, h: 32 });
+      // desde la esquina hacia dentro del cuadrante: primero en vertical, luego en horizontal
+      const haciaDentroY = i < 2 ? 1 : -1, haciaDentroX = ancla === 'start' ? 1 : -1;
+      const yTope = i < 2 ? ym - 40 : ym + 20;
+      let pos = null;
+      for (let dx = 0; dx <= 240 && !pos; dx += 40) {
+        for (let dy = 0; Math.abs(dy) <= Math.abs(yTope - y0) && !pos; dy += 12 * haciaDentroY) {
+          const k = caja(x0 + dx * haciaDentroX, y0 + dy);
+          if (libre(k) && !cajasFijas.some(f => k.x < f.x + f.w && f.x < k.x + k.w && k.y < f.y + f.h && f.y < k.y + k.h)) pos = [x0 + dx * haciaDentroX, y0 + dy];
+        }
+      }
+      const [x, y] = pos || [x0, y0];
+      g += `<text class="cuad" x="${x}" y="${y}" text-anchor="${ancla}">${esc(a)}</text>`;
+      g += `<text class="cuad cuad-2" x="${x}" y="${y + 15}" text-anchor="${ancla}">${esc(b)}</text>`;
+      cajasFijas.push(caja(x, y));
+    });
+  }
   g += `<text class="tit" x="${M.l}" y="${H - M.b + 46}">${tm('axisLeft')}</text>`;
   g += `<text class="tit" x="${mitad.toFixed(1)}" y="${H - M.b + 46}" text-anchor="middle">${tm('axisMid')}</text>`;
   g += `<text class="tit" x="${W - M.r}" y="${H - M.b + 46}" text-anchor="end">${tm('axisRight')}</text>`;
@@ -2877,6 +2955,8 @@ function renderMapa() {
       <image href="${esc(n.m.logo)}" x="${off}" y="${off}" width="${d}" height="${d}"></image>
     </g>`;
   }).join('');
+
+  const nombres = tray ? '' : nombresMapa(nodos, { px, py, M, W, H, fijas: cajasFijas });
 
   let recorrido = '';
   if (tray && tray.puntos.length) {
@@ -2918,7 +2998,7 @@ function renderMapa() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.style.width = pw ? pw + 'px' : '';
   svg.style.height = ph ? ph + 'px' : '';
-  svg.innerHTML = `<g class="grid">${g}</g><g class="flechas">${flechas}</g><g class="nodos">${burbujas}</g><g class="recorrido">${recorrido}</g><g class="etiquetas">${etiquetas}</g>`;
+  svg.innerHTML = `<g class="grid">${g}</g><g class="flechas">${flechas}</g><g class="nodos">${burbujas}</g><g class="nombres">${nombres}</g><g class="recorrido">${recorrido}</g><g class="etiquetas">${etiquetas}</g>`;
   svg.classList.toggle('con-recorrido', !!tray);
   // cada año del recorrido abre los tuits de la cuenta en ese año
   svg.querySelectorAll('.recorrido .paso').forEach(el => el.addEventListener('click', e => {
@@ -2959,6 +3039,35 @@ function renderMapa() {
     res.push(t('mapaResSolo', nf(dibujados), nombreSerie(mapaSerie)));
   }
   $('#mapa-resumen').textContent = tray ? t('trayAyudaQuitar') : res.join(' ');
+  // con cabecera propia el resumen pasa al subtítulo y deja de ocupar sitio encima del gráfico
+  $('#mapa-resumen').hidden = conCab && !tray;
+  if (conCab) {
+    const fecha = f => f ? new Date(f + 'T12:00:00').toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' }) : '';
+    const ven = INDEX.ventana || {};
+    const titulo = mapaPartido ? t('mapaTituloP', mapaPartido, nf(dibujados)) : t('mapaTitulo', nf(dibujados));
+    const sub = `${tituloPeriodo.charAt(0).toUpperCase()}${tituloPeriodo.slice(1)}. ${res.join(' ')}`;
+    const lineas = (texto, porLinea) => {
+      const out = []; let act = '';
+      for (const p of String(texto).split(/\s+/)) {
+        if (act && (act + ' ' + p).length > porLinea) { out.push(act); act = p; } else act = act ? act + ' ' + p : p;
+      }
+      if (act) out.push(act);
+      return out;
+    };
+    let cab = `<text class="m-titulo" x="18" y="40">${esc(titulo)}</text>`;
+    lineas(sub, 118).slice(0, 2).forEach((l, i) => { cab += `<text class="m-sub" x="18" y="${68 + i * 20}">${esc(l)}</text>`; });
+    let pie = `<line class="m-sep" x1="18" x2="${W - 18}" y1="${H - M.b + 64}" y2="${H - M.b + 64}"></line>`;
+    const notas = [t('mapaFuente', fecha(ven.desde), fecha(ven.hasta)), mapaPartido ? t('mapaMetodoP', mapaPartido) : t('mapaMetodo')];
+    notas.flatMap(n => lineas(n, 160)).slice(0, 4).forEach((l, i) => {
+      pie += `<text class="m-fuente${i === 0 ? ' m-fuente-1' : ''}" x="18" y="${H - M.b + 84 + i * 15}">${esc(l)}</text>`;
+    });
+    svg.insertAdjacentHTML('afterbegin', `<g class="cab">${cab}</g><g class="pie">${pie}</g>`);
+  }
+  // los nombres aparecen cuando las burbujas terminan de moverse
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && posicionesAnteriores.size) {
+    const gn = svg.querySelector('.nombres');
+    if (gn) gn.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1150, easing: 'ease-out' });
+  }
 
   svg.querySelectorAll('.burbuja').forEach(el => {
     const n = orden[Number(el.dataset.i)];
@@ -3007,6 +3116,67 @@ function renderMapa() {
     <div class="blq">${notaFiltro}</div>
     ${fueraCorte ? `<div class="blq">${t('mapaPieFueraCorte', fueraCorte)}</div>` : ''}
     ${fuera && !tray ? `<div class="blq">${t('mapaPieFuera', fuera)}</div>` : ''}`;
+}
+
+/* Etiquetas directas: el nombre de cada medio junto a su burbuja, sin depender del
+   tooltip. Colocación voraz: primero las burbujas grandes; cada nombre prueba
+   posiciones alrededor de su burbuja, cada vez más lejos, y se queda en la primera
+   que no pisa otro nombre, otra burbuja ni los rótulos fijos. Si se aleja, una línea
+   guía lo une a su burbuja. En «comparar» solo se rotula la burbuja de todos los tuits. */
+function nombresMapa(nodos, { px, py, M, W, H, fijas }) {
+  const circ = nodos.map(n => ({ x: px(n.p), y: py(n.y), r: radioDe(n.d) }));
+  const rotular = nodos.map((n, i) => ({ n, c: circ[i] }))
+    .filter(o => mapaSerie !== 'ambas' || o.n.serie === 'publicado')
+    .sort((a, b) => b.c.r - a.c.r);
+  const cajas = fijas.slice();
+  const lim = { x0: M.l + 2, y0: M.t + 2, x1: W - M.r - 2, y1: H - M.b - 2 };
+  const ALTO = 13;
+  const pisa = (a, b) => a.x < b.x + b.w + 2 && b.x < a.x + a.w + 2 && a.y < b.y + b.h + 1 && b.y < a.y + a.h + 1;
+  // en la segunda pasada un nombre puede rozar el aro de otra burbuja, nunca su logo
+  let holgura = 1.5;
+  const tocaCirculo = (k, c) => {
+    const qx = Math.max(k.x, Math.min(c.x, k.x + k.w)), qy = Math.max(k.y, Math.min(c.y, k.y + k.h));
+    return Math.hypot(qx - c.x, qy - c.y) < c.r + holgura;
+  };
+  const ANGULOS = [0, 180, -90, 90, -35, -145, 35, 145, -62, -118, 62, 118, -15, -165, 15, 165, -78, -102, 78, 102];
+  const DIST = [3, 10, 18, 28, 40, 54, 70, 88, 110, 136];
+  let out = '';
+  const pendientes = [];
+  const pasada = lista => { for (const { n, c } of lista) {
+    const txt = n.m.nombre || n.m.handle;
+    const w = txt.length * 6.3 + 2;
+    let elegido = null;
+    buscar: for (const d of DIST) {
+      for (const a of ANGULOS) {
+        const rad = a * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+        const ax = c.x + (c.r + d) * cos, ay = c.y + (c.r + d) * sin;
+        const x = cos > 0.3 ? ax : cos < -0.3 ? ax - w : ax - w / 2;
+        const y = sin < -0.3 ? ay - ALTO : sin > 0.3 ? ay : ay - ALTO / 2;
+        const k = { x, y, w, h: ALTO };
+        if (k.x < lim.x0 || k.y < lim.y0 || k.x + k.w > lim.x1 || k.y + k.h > lim.y1) continue;
+        if (cajas.some(b => pisa(k, b))) continue;
+        if (circ.some(o => tocaCirculo(k, o))) continue;
+        elegido = { k, d };
+        break buscar;
+      }
+    }
+    if (!elegido) { pendientes.push({ n, c }); continue; }
+    const { k, d } = elegido;
+    cajas.push(k);
+    if (d > 12) {
+      // la guía va del borde de la burbuja al punto más cercano de la etiqueta
+      const qx = Math.max(k.x, Math.min(c.x, k.x + k.w)), qy = Math.max(k.y + 2, Math.min(c.y, k.y + k.h - 2));
+      const L = Math.hypot(qx - c.x, qy - c.y) || 1;
+      const sx = c.x + (qx - c.x) / L * (c.r + 1), sy = c.y + (qy - c.y) / L * (c.r + 1);
+      out += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}"></line>`;
+    }
+    out += `<text x="${(k.x + 1).toFixed(1)}" y="${(k.y + ALTO - 2.5).toFixed(1)}" data-h="${esc(n.m.handle)}">${esc(txt)}</text>`;
+  } };
+  pasada(rotular);
+  const resto = pendientes.splice(0);
+  holgura = -0.3 * Math.min(...circ.map(o => o.r));
+  pasada(resto);
+  return out;
 }
 
 function lineaVars(n) {

@@ -304,6 +304,18 @@ td.c-dec{min-width:210px}
 #mapa .zona.z-dr{fill:var(--zona-dr)}
 #mapa .zona.z-mdr{fill:var(--zona-mdr)}
 /* los nombres de las zonas van encima de las burbujas, con halo para que se lean */
+#mapa .cab text.m-titulo{font:800 25px/1 var(--f-display);fill:var(--ink);letter-spacing:-.01em}
+#mapa .cab text.m-sub{font-size:14.5px;fill:var(--muted)}
+#mapa .pie line.m-sep{stroke:var(--grid-line);stroke-width:1}
+#mapa .pie text.m-fuente{font-size:11px;fill:var(--muted)}
+#mapa .pie text.m-fuente-1{fill:var(--ink)}
+#mapa .grid line.mediana{stroke:var(--grid-mitad);stroke-width:1;stroke-dasharray:2 4;opacity:.75}
+#mapa .grid text.mediana-txt{font:500 10.5px var(--f-mono);fill:var(--muted)}
+#mapa .grid text.cuad{font:700 12.5px var(--f-sans);fill:var(--ink);opacity:.78}
+#mapa .grid text.cuad-2{font-weight:400;font-size:11px;fill:var(--muted);opacity:1}
+#mapa .nombres{pointer-events:none}
+#mapa .nombres text{font:600 11px/1 var(--f-sans);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+#mapa .nombres line{stroke:var(--muted);stroke-width:.8;opacity:.65}
 #mapa .etiquetas{pointer-events:none}
 #mapa .etiquetas text{font-size:11px;font-weight:600;fill:var(--map-label);letter-spacing:.12em;text-transform:uppercase;
   paint-order:stroke;stroke:var(--map-label-stroke);stroke-width:4px;stroke-linejoin:round}
