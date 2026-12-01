@@ -186,8 +186,8 @@ const I18N = {
     cuadBajo: 'por debajo de la mediana',
     mapaMediana: (n) => `mediana: ${n}`,
     mapaFuente: (desde, hasta) => `Fuente: tuits de cuentas de medios en X, muestra de hasta 100 por medio y mes (TwitterAPI.io), de ${desde} a ${hasta}, clasificados con IA.`,
-    mapaMetodo: 'Posición: de cada 10 tuits con lado claro, cuántos van a la derecha. Altura: exceso semanal hacia un lado = tuits con lado por semana (estimados con el ritmo de publicación de cada cuenta, mediana mensual) × |% der. − % izq.|. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».',
-    mapaMetodoP: (p) => `Posición: de cada 10 tuits sobre ${elP(p)} que toman partido, cuántos lo favorecen. Altura: exceso semanal = tuits a favor o en contra por semana (estimados con el ritmo de publicación de cada cuenta, mediana mensual) × |% a favor − % en contra|. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».`,
+    mapaMetodo: 'Posición: de cada 10 tuits con lado claro, cuántos van a la derecha. Altura: exceso semanal hacia un lado = tuits con lado por semana (estimados con el ritmo de publicación de cada cuenta, mediana mensual) × |% der. − % izq.|, en escala de raíz cuadrada. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».',
+    mapaMetodoP: (p) => `Posición: de cada 10 tuits sobre ${elP(p)} que toman partido, cuántos lo favorecen. Altura: exceso semanal = tuits a favor o en contra por semana (estimados con el ritmo de publicación de cada cuenta, mediana mensual) × |% a favor − % en contra|, en escala de raíz cuadrada. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».`,
     zonaMuyIzq: 'muy a la izquierda',
     zonaIzq: 'a la izquierda',
     zonaEq: 'equilibrio',
@@ -509,8 +509,8 @@ const I18N = {
     cuadBajo: 'below the median',
     mapaMediana: (n) => `median: ${n}`,
     mapaFuente: (desde, hasta) => `Source: tweets from media accounts on X, sample of up to 100 per outlet and month (TwitterAPI.io), ${desde} to ${hasta}, classified with AI.`,
-    mapaMetodo: 'Position: out of every 10 tweets with a clear side, how many go right. Height: net weekly lean = tweets taking sides per week (estimated from each account’s posting rate, monthly median) × |% right − % left|. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.',
-    mapaMetodoP: (p) => `Position: out of every 10 tweets about ${p} that take sides, how many favour it. Height: net weekly lean = tweets for or against per week (estimated from each account’s posting rate, monthly median) × |% for − % against|. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.`,
+    mapaMetodo: 'Position: out of every 10 tweets with a clear side, how many go right. Height: net weekly lean = tweets taking sides per week (estimated from each account’s posting rate, monthly median) × |% right − % left|, on a square root scale. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.',
+    mapaMetodoP: (p) => `Position: out of every 10 tweets about ${p} that take sides, how many favour it. Height: net weekly lean = tweets for or against per week (estimated from each account’s posting rate, monthly median) × |% for − % against|, on a square root scale. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.`,
     zonaMuyIzq: 'far left',
     zonaIzq: 'left',
     zonaEq: 'balanced',
@@ -2719,7 +2719,7 @@ function redondoArriba(maximo) {
 // todas las variables usan la misma escala: raíz cuadrada relativa al máximo de la ventana,
 // entre un radio mínimo que deja leer el logo y el de siempre para el mayor
 let maxTamMapa = 1;
-const R_MIN = 15, R_MAX = 24;
+const R_MIN = 11, R_MAX = 20;
 const radioTam = v => R_MIN + (R_MAX - R_MIN) * Math.sqrt(Math.min(1, Math.max(0, Number(v) || 0) / maxTamMapa));
 const radioDe = d => radioTam(valorDe(d, mapaTam));
 const volumen = d => d.politicos != null ? `${nf(d.politicos)} ${t('tipPoliticos')}` : `${nf(d.juicios)} ${t('tweetsConLectura')}`;
@@ -2743,6 +2743,17 @@ function escalaY(maximo) {
   }
   if (!mejor) { const tope = redondoArriba(maximo); mejor = { tope, paso: tope / 5, tramos: 5 }; }
   return mejor;
+}
+// marcas del eje en raíz: escalera 1, 2,5, 5 por potencias de diez más el techo,
+// quitando las que quedan a menos de una décima de altura de la de encima
+function ticksRaiz(tope) {
+  const esc = [];
+  for (let p = 1; p <= tope; p *= 10) for (const m of [1, 2.5, 5]) if (p * m < tope && (tope < 20 || Number.isInteger(p * m))) esc.push(p * m);
+  const altura = v => Math.sqrt(v / tope);
+  const out = [tope];
+  for (const v of esc.reverse()) if (altura(out[out.length - 1]) - altura(v) >= 0.1) out.push(v);
+  if (altura(out[out.length - 1]) >= 0.1) out.push(0); else out[out.length - 1] = 0;
+  return out.reverse().map(v => +v.toPrecision(12));
 }
 function maxYMapa(tray, nodos) {
   // con un recorrido abierto fuera de un año solo se dibuja ese medio, así que el eje se ajusta a él
@@ -2872,10 +2883,13 @@ function renderMapa() {
   const M = { t: conCab ? 112 : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
   const escala = maxYMapa(tray, nodos), yMax = escala.tope;
   maxTamMapa = maxVar(mapaTam);
-  const lista = Array.from({ length: escala.tramos + 1 }, (_, i) => +(escala.paso * i).toPrecision(12));
-  const px = v => M.l + v / 100 * (W - M.l - M.r);
-  const PAD = 32;
-  const py = v => H - M.b - Math.max(0, Math.min(yMax, v)) / yMax * (H - M.t - M.b - PAD);
+  // eje vertical en raíz cuadrada: los recuentos se amontonan abajo y unos pocos medios
+  // llegan muy arriba; la raíz abre la zona baja sin dejar fuera a los grandes
+  const lista = ticksRaiz(yMax);
+  // márgenes interiores del tamaño de la burbuja mayor: ningún logo pisa los ejes ni sus cifras
+  const PADX = R_MAX + 4, PADB = R_MAX + 6, PAD = 32;
+  const px = v => M.l + PADX + v / 100 * (W - M.l - M.r - 2 * PADX);
+  const py = v => H - M.b - PADB - Math.sqrt(Math.max(0, Math.min(yMax, v)) / yMax) * (H - M.t - M.b - PAD - PADB);
   const mitad = px(50);
 
   const ZONAS = [
@@ -2887,7 +2901,8 @@ function renderMapa() {
   ];
   let g = '', etiquetas = '';
   ZONAS.forEach(([a, z, txt, cls]) => {
-    const x = px(a), w = px(z) - x;
+    // las zonas de los extremos llegan hasta el borde, márgenes interiores incluidos
+    const x = a === 0 ? M.l : px(a), w = (z === 100 ? W - M.r : px(z)) - x;
     g += `<rect class="zona ${cls}" x="${x.toFixed(1)}" y="${M.t}" width="${w.toFixed(1)}" height="${H - M.b - M.t}"></rect>`;
     etiquetas += `<text x="${(x + w / 2).toFixed(1)}" y="${M.t - 8}">${txt}</text>`;
   });
