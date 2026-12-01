@@ -1944,21 +1944,22 @@ async function descargarImagen(nodo, nombre, titulo, subtitulo, altoFijo) {
   const escala = Math.min(ANCHO_DESCARGA / (ancho + pad * 2), 32000 / (alto + 300), Math.sqrt(2.4e8 / ((ancho + pad * 2) * (alto + 300))));
   const img = await lib.toCanvas(nodo, {
     backgroundColor: fondo, pixelRatio: escala, width: ancho, height: alto,
-    style: { margin: '0', boxShadow: 'none', overflow: 'visible', maxHeight: 'none', minHeight: '0', height: alto + 'px', flex: 'none' },
+    style: { margin: '0', boxShadow: 'none', border: 'none', borderRadius: '0', overflow: 'visible', maxHeight: 'none', minHeight: '0', height: alto + 'px', flex: 'none' },
     filter: n => !(n.classList && (n.classList.contains('tip') || n.classList.contains('descarga'))),
   });
   // la imagen lleva título arriba y la procedencia abajo, para que se entienda fuera de la web
   const anchoTexto = ancho;
   const medir = document.createElement('canvas').getContext('2d');
   const mixAntes = /t-mix/.test(String(titulo)), altoLinea = mixAntes ? 44 : 32;
-  const fTit = `800 ${mixAntes ? 36 : 26}px ${v('--f-display')}`, fSub = `400 15px ${v('--f-sans')}`, fPie = `500 12px ${v('--f-mono')}`;
+  const fTit = `800 ${mixAntes ? 36 : 26}px ${v('--f-display')}`, fSub = `400 ${mixAntes ? 17 : 15}px ${v('--f-sans')}`, fPie = `500 12px ${v('--f-mono')}`;
   // el título puede traer la palabra destacada de la cabecera (<span class="t-mix">): se dibuja
   // con el degradado izquierda-derecha, como en la web
   const mix = (String(titulo).match(/<span class="t-mix">(.*?)<\/span>/) || [])[1] || '';
   titulo = String(titulo).replace(/<[^>]+>/g, '');
   medir.font = fTit; const lTit = lineasTexto(medir, titulo, anchoTexto);
   medir.font = fSub; const lSub = lineasTexto(medir, subtitulo, anchoTexto);
-  const altoCab = lTit.length * altoLinea + (lSub.length ? 8 + lSub.length * 21 : 0) + 18;
+  const altoSub = mixAntes ? 24 : 21, hueco = mixAntes ? 6 : 18;
+  const altoCab = lTit.length * altoLinea + (lSub.length ? 8 + lSub.length * altoSub : 0) + hueco;
   const altoPie = 40;
   const lienzo = document.createElement('canvas');
   lienzo.width = Math.round((ancho + pad * 2) * escala);
@@ -1983,9 +1984,9 @@ async function descargarImagen(nodo, nombre, titulo, subtitulo, altoFijo) {
   });
   if (lSub.length) {
     y += 8; ctx.fillStyle = v('--muted'); ctx.font = fSub;
-    lSub.forEach(l => { ctx.fillText(l, pad, y); y += 21; });
+    lSub.forEach(l => { ctx.fillText(l, pad, y); y += altoSub; });
   }
-  y += 18;
+  y += hueco;
   ctx.drawImage(img, pad, y, ancho, alto);
   y += alto + 16;
   ctx.strokeStyle = v('--line'); ctx.lineWidth = 1;
@@ -2015,7 +2016,7 @@ function objetivoDescarga(clave) {
     // si el gráfico ya lleva título, subtítulo y fuente dentro, la imagen no repite cabecera
     const propia = !!svg.querySelector('.cab');
     // encima va la pregunta de la web, con la palabra destacada en los dos colores
-    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: propia ? t('headline') : `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: propia ? '' : ($('#mapa-resumen') || {}).textContent || '' };
+    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: propia ? t('headline') : `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: propia ? (svg.dataset.sub || '') : ($('#mapa-resumen') || {}).textContent || '' };
   }
   if (clave === 'tendencias') return { nodo: $('.td-wrap'), nombre: `medios-tendencias-${limpio(TD.medida)}-${limpio(TD.sub)}-${TD.gran}.png`, titulo: t('tdTitulo'), sub: tdTit() };
   if (clave === 'td-tabla') return { nodo: $('#td-tabla'), nombre: `medios-tendencias-tabla-${limpio(TD.medida)}-${limpio(TD.sub)}.png`, titulo: `${t('tdTitulo')} · ${t('tdTablaTitulo')}`, sub: tdTit() };
@@ -2946,8 +2947,10 @@ function renderMapa() {
   // fuera de la historia el gráfico lleva su propio título, subtítulo y fuente, como una
   // pieza que se entiende sola; dentro de la escena la tarjeta del relato ya da ese contexto
   const conCab = !pw;
-  const H = conCab ? lienzo.H + 160 : lienzo.H;
-  const M = { t: conCab ? 112 : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
+  // en la descarga el título y el subtítulo van fuera, en la cabecera de la imagen
+  const sinTitulo = conCab && mapaDescarga, SUBE = sinTitulo ? 84 : 0;
+  const H = conCab ? lienzo.H + 160 - SUBE : lienzo.H;
+  const M = { t: conCab ? 112 - SUBE : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
   const escala = maxYMapa(tray, nodos);
   // porcentajes: escala lineal ajustada al rango de los medios en decenas; al animar por
   // años va de 0 a 100 para que no salte
@@ -3185,8 +3188,12 @@ function renderMapa() {
       if (act) out.push(act);
       return out;
     };
-    let cab = `<text class="m-titulo" x="18" y="40">${esc(titulo)}</text>`;
-    lineas(sub, 118).slice(0, 2).forEach((l, i) => { cab += `<text class="m-sub" x="18" y="${68 + i * 20}">${esc(l)}</text>`; });
+    let cab = '';
+    if (sinTitulo) svg.dataset.sub = mapaPartido ? `${titulo}. ${sub}` : sub;
+    else {
+      cab = `<text class="m-titulo" x="18" y="40">${esc(titulo)}</text>`;
+      lineas(sub, 118).slice(0, 2).forEach((l, i) => { cab += `<text class="m-sub" x="18" y="${68 + i * 20}">${esc(l)}</text>`; });
+    }
     let pie = `<line class="m-sep" x1="18" x2="${W - 18}" y1="${H - M.b + 64}" y2="${H - M.b + 64}"></line>`;
     const metodo = mapaPartido ? t('mapaMetodoP', mapaPartido) : t('mapaMetodo');
     // la frase de la altura describe la variable elegida en el eje vertical
