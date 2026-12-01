@@ -160,8 +160,9 @@ def ritmos(grupos, contador):
     return {k: statistics.median(v) for k, v in por_mes.items()}, factor
 
 
-def recuentos():
-    """Por medio y mes: tuits muestreados y tuits con lado, en total y con 100 RT o más."""
+def recuentos(desde="", hasta="9999"):
+    """Por medio y mes: tuits muestreados y tuits con lado, en total y con 100 RT o más,
+    contando solo los tuits entre ``desde`` y ``hasta`` (fechas ISO, ambas incluidas)."""
     index = json.loads((DATA / "index.json").read_text())
     out = {}
     for medio in index["medios"]:
@@ -169,6 +170,8 @@ def recuentos():
         meses = defaultdict(lambda: {"n": 0, "lados": [0, 0], **{p: [0, 0] for p in PARTIDOS}})
         for parte in json.loads((carpeta / "index.json").read_text())["particiones"]:
             for row in json.loads((carpeta / parte["archivo"]).read_text())["tweets"]:
+                if not (desde <= row["f"][:10] <= hasta):
+                    continue
                 m = meses[row["f"][:7]]
                 m["n"] += 1
                 viral = (row.get("rt") or 0) >= 100
@@ -192,8 +195,12 @@ def main():
     periodos, sin_ritmo = {}, Counter()
     for clave, bloque in pol["periodos"].items():
         desde, hasta = bloque["desde"][:7], bloque["hasta"][:7]
+        # un periodo que empieza o acaba a mitad de mes (la campaña) cuenta solo sus días
+        # para la parte con lado; el ritmo de publicación sigue siendo el del mes
+        parcial = bloque["desde"][8:10] != "01" or clave == "campana"
+        conteos_p = recuentos(bloque["desde"][:10], bloque["hasta"][:10]) if parcial else conteos
         medios = {}
-        for handle, meses in conteos.items():
+        for handle, meses in conteos_p.items():
             semanas = {k: ([], []) for k in claves}
             dias = []
             for mes, c in meses.items():

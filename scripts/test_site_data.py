@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "data"
-EXPECTED_PERIODS = ["todo", "xv", *map(str, range(2018, 2027))]
+EXPECTED_PERIODS = ["todo", "xv", "campana", *map(str, range(2018, 2027))]
 EXPECTED_TOTALS = {
     "muestreados": 624_440,
     "clasificados": 164_340,

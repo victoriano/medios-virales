@@ -51,6 +51,8 @@ MEMBERS = Path(os.environ.get(
 VER = os.environ.get("SITE_VER") or datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
 YEARS = tuple(str(year) for year in range(2018, 2027))
 XV_START = "2023-08-17"
+# campaña de las generales del 29 de noviembre de 2026: desde el anuncio del adelanto (5 oct)
+CAMPANA_START, CAMPANA_END = "2026-10-05", "2026-11-30"
 LEFT = {"PSOE", "Sumar"}
 RIGHT = {"PP", "Vox"}
 CANON = {"psoe": "PSOE", "pp": "PP", "vox": "Vox", "sumar": "Sumar", "podemos": "Sumar"}
@@ -296,6 +298,9 @@ def main():
         "todo": period_block("Serie completa", "Full series", rows_by_handle, lambda row: True, date_min, date_max),
         "xv": period_block("XV Legislatura", "XV Legislature", rows_by_handle,
                            lambda row: row["fecha"][:10] >= XV_START, XV_START, date_max),
+        "campana": period_block("Campaña 29N", "29N campaign", rows_by_handle,
+                                lambda row: CAMPANA_START <= row["fecha"][:10] <= CAMPANA_END,
+                                CAMPANA_START, min(CAMPANA_END, date_max)),
     }
     for year in YEARS:
         year_rows = [row["fecha"][:10] for row in rows if row["fecha"].startswith(year)]

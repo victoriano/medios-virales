@@ -26,6 +26,7 @@ DATA = ROOT / "site" / "data"
 PARTIDOS = ["PSOE", "PP", "Vox", "Sumar"]
 IZQUIERDA = {"PSOE", "Sumar"}
 XV_START = "2023-08-17"
+CAMPANA_START, CAMPANA_END = "2026-10-05", "2026-11-30"
 YEARS = [str(year) for year in range(2018, 2027)]
 
 
@@ -33,6 +34,8 @@ def periodos_de(fecha):
     claves = ["todo", fecha[:4]]
     if fecha >= XV_START:
         claves.append("xv")
+    if CAMPANA_START <= fecha[:10] <= CAMPANA_END:
+        claves.append("campana")
     return claves
 
 
