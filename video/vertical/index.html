@@ -107,9 +107,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .ir{display:grid;grid-template-columns:300px 1fr 120px;align-items:center;gap:20px;font:600 34px/1 var(--f-sans)}
 .ir .tr{height:52px;border:3px solid var(--ink);border-radius:6px;background:var(--panel);position:relative;overflow:hidden}
 .ir .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--r1);width:0}
-.ir .p{font:700 38px/1 var(--f-mono);text-align:right}
+.ir .p{font:700 36px/1 var(--f-mono);text-align:right}
+#s8 .ib{gap:12px} #s8 .ir{font-size:32px} #s8 .ir .tr{height:42px}
+.ir .tr .med{position:absolute;left:24%;top:0;bottom:0;border-left:3px dashed var(--ink);opacity:.7}
 .escala{display:grid;grid-template-columns:300px 1fr 120px;gap:20px;font:600 26px/1 var(--f-mono);color:var(--muted)}
-.escala div{display:flex;justify-content:space-between}
+.escala div{position:relative;height:30px}
+.escala div span{position:absolute;top:0;white-space:nowrap}
 /* cierre */
 .url{font:700 50px/1 var(--f-mono);border:3px solid var(--ink);background:var(--hl);padding:26px 32px;border-radius:8px;box-shadow:8px 8px 0 var(--ink);align-self:flex-start}
 .preg{font:700 52px/1.2 var(--f-sans);border-left:10px solid var(--ink);padding-left:28px}
@@ -171,7 +174,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
     <div class="bar"><div class="v" data-to="50">0</div><div class="b" style="height:0;background:var(--r6)" data-h="50"></div></div>
   </div>
   <div class="blab"><div>menos de 100 RT</div><div>100 a 300</div><div>300 a 1.000</div><div>más de 1.000</div></div>
-  <p class="foot">1.000 críticas virales y 1.000 no virales del mismo medio y partido · sep 2025–sep 2026</p>
+  <p class="foot">1.000 tuits virales de 45 medios y 1.000 no virales emparejados · sep 2025–sep 2026</p>
 </div>
 
 <!-- S5 giro -->
@@ -189,8 +192,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 <!-- S6 funciones -->
 <div class="sc" id="s6">
   <p class="kick">Un ecosistema, varias funciones</p>
-  <div class="fn" id="f1"><div class="h"><i style="background:var(--r4)"></i>Destapar</div><div class="d">Exclusivas propias de corrupción. EL ESPAÑOL firma 56 en un año.</div><div class="who2"><span class="pill r">EL ESPAÑOL</span><span class="pill r">Vozpópuli</span><span class="pill l">El Plural</span></div></div>
-  <div class="fn" id="f2"><div class="h"><i style="background:var(--r2)"></i>Vigilar la gestión</div><div class="d">Cribados de cáncer sin hacer, trenes que no caben por los túneles.</div><div class="who2"><span class="pill l">El Plural</span><span class="pill r">EL MUNDO</span><span class="pill r">okdiario</span></div></div>
+  <div class="fn" id="f1"><div class="h"><i style="background:var(--r4)"></i>Destapar</div><div class="d">Exclusivas propias de corrupción. EL ESPAÑOL tuvo 41 virales en un año.</div><div class="who2"><span class="pill r">EL ESPAÑOL</span><span class="pill r">Vozpópuli</span><span class="pill l">El Plural</span></div></div>
+  <div class="fn" id="f2"><div class="h"><i style="background:var(--r2)"></i>Vigilar la gestión</div><div class="d">Cribados de cáncer sin hacer, trenes que no caben por los túneles.</div><div class="who2"><span class="pill l">elDiario.es</span><span class="pill r">EL MUNDO</span><span class="pill r">okdiario</span><span class="pill l">El Plural</span></div></div>
   <div class="fn empty" id="f3"><div class="h"><i style="background:var(--r1)"></i>Debatir ideas</div><div class="d">Qué haría cada partido con el país, con datos y alternativas.</div><div class="who2"><span class="pill" id="f3q">¿quién?</span></div></div>
 </div>
 
@@ -215,15 +218,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
   <p class="kick">Críticas virales dedicadas a ideas</p>
   <h2 class="h2">El peldaño de arriba, casi vacío</h2>
   <div class="ib">
-    <div class="ir"><span>Malas Lenguas</span><div class="tr"><i data-w="12"></i></div><span class="p">12%</span></div>
-    <div class="ir"><span>okdiario</span><div class="tr"><i data-w="12"></i></div><span class="p">12%</span></div>
-    <div class="ir"><span>Vozpópuli</span><div class="tr"><i data-w="11"></i></div><span class="p">11%</span></div>
-    <div class="ir"><span>EL ESPAÑOL</span><div class="tr"><i data-w="10"></i></div><span class="p">10%</span></div>
-    <div class="ir"><span>El Plural</span><div class="tr"><i data-w="7"></i></div><span class="p">7%</span></div>
-    <div class="ir"><span>Mañaneros 360</span><div class="tr"><i data-w="7"></i></div><span class="p">7%</span></div>
-    <div class="escala"><span></span><div><span>0 %</span><span>25 %</span><span>50 %</span></div><span></span></div>
+    <div class="ir"><span>Europa Press</span><div class="tr"><i data-w="20"></i><b class="med"></b></div><span class="p">20%</span></div>
+    <div class="ir"><span>Cadena SER</span><div class="tr"><i data-w="17"></i><b class="med"></b></div><span class="p">17%</span></div>
+    <div class="ir"><span>EL PAÍS</span><div class="tr"><i data-w="17"></i><b class="med"></b></div><span class="p">17%</span></div>
+    <div class="ir"><span>Público</span><div class="tr"><i data-w="16"></i><b class="med"></b></div><span class="p">16%</span></div>
+    <div class="ir"><span>EL MUNDO</span><div class="tr"><i data-w="12"></i><b class="med"></b></div><span class="p">12%</span></div>
+    <div class="ir"><span>okdiario</span><div class="tr"><i data-w="12"></i><b class="med"></b></div><span class="p">12%</span></div>
+    <div class="ir"><span>Libertad Digital</span><div class="tr"><i data-w="5"></i><b class="med"></b></div><span class="p">5%</span></div>
+    <div class="ir"><span>El Independiente</span><div class="tr"><i data-w="1"></i><b class="med"></b></div><span class="p">1%</span></div>
+    <div class="escala"><span></span><div><span style="left:0">0 %</span><span style="left:24%;transform:translateX(-50%)">┆ media 12 %</span><span style="right:0">50 %</span></div><span></span></div>
   </div>
-  <p class="foot" id="s8foot">Todos sus tuits políticos con 100 RT o más, sep 2025–sep 2026.</p>
+  <p class="foot" id="s8foot">Los cuatro primeros, los dos de la media y los dos últimos de los 25 medios con al menos 100 críticas virales (100 RT o más), sep 2025–sep 2026.</p>
   <div class="lista" id="ejs8" style="position:absolute;left:64px;right:64px;top:330px;opacity:0"></div>
 </div>
 
@@ -260,13 +265,13 @@ const SUBS = [
  "Sexto, el <b>partido y las elecciones</b>: peleas internas y encuestas.|Como Page pidiendo a Sánchez elecciones ya, en El Español.",
  "Y abajo del todo, los <b>ataques personales</b>, que hablan de la persona y no de lo que hace.|Óscar Puente sobre Ayuso: «He visto poca gente menos preparada».",
  "Ojo: la escalera <b>no dice qué críticas son justas</b>.|Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
- "Ahora, la corrupción. Comparamos <b>1.000 críticas virales</b>|con otras 1.000 que no, del mismo medio y sobre el mismo partido.",
+ "Ahora, la corrupción. Comparamos <b>1.000 tuits políticos virales</b>|con otros 1.000 que no, del mismo medio y sobre el mismo partido.",
  "En los tuits con menos de 100 retuits,|<b>una de cada cinco</b> críticas es de corrupción.",
  "Y cuanto más se comparte un tuit, más pesa.|En los que pasan de 1.000 retuits… ya es <b>la mitad</b>.",
  "¿Quiere decir eso que castigamos los argumentos? <b>Pues no.</b>",
  "Fíjate en las críticas de ideas y de gestión.|De las que no se hacen virales, el <b>43 %</b> aporta cifras o hechos.|De las virales, el <b>53 %</b>.",
  "O sea, los datos no restan.|Lo que premiamos al compartir… es <b>el escándalo</b>.",
- "Y no todos los medios hacen lo mismo.|Unos <b>destapan</b> corrupción con exclusivas propias:|EL ESPAÑOL firmó 56 en un año.",
+ "Y no todos los medios hacen lo mismo.|Unos <b>destapan</b> corrupción con exclusivas propias:|EL ESPAÑOL tuvo 41 virales en un año.",
  "Otros <b>vigilan la gestión</b>: cribados de cáncer que no se hicieron,|o trenes que no caben por los túneles. Las dos cosas hacen falta.",
  "Pero falta una tercera: medios que <b>debatan las ideas</b> de cada partido,|con datos y alternativas. Ahí no encontramos a casi nadie.",
  "Las malas prácticas también se miden, y <b>con la misma vara</b> a los dos lados.|Comparemos dos programas de tele, en los mismos meses.",
@@ -274,8 +279,8 @@ const SUBS = [
  "Por ejemplo, el juez Castro: Ayuso «nació ya <b>pasada de rosca</b>».|Aunque también trae casos con <b>datos</b>: la mujer que murió en Sevilla tras ir 12 veces a urgencias.",
  "Horizonte, en Cuatro, va contra un solo bloque en el <b>93 %</b>,|y <b>descalifica sin argumentar</b> el doble.|Eso sí: cuando argumenta, trae más datos.",
  "Descalificar sin argumentar: «nosotros estábamos por la ideología, y otros <b>por la pasta</b>», sin más.|Aportar <b>datos</b>: el ADIF reconoce un carril de la vía sin certificado.",
- "Y la última pregunta.|¿Cuánto dedican los medios más virales a <b>criticar ideas</b>?",
- "Ninguno pasa del <b>12 %</b>.|El peldaño de arriba de la escalera… está <b>casi vacío</b>.",
+ "Y la última pregunta. Contando los <b>56 medios</b>,|¿cuánto dedican a <b>criticar ideas</b> en sus tuits virales?",
+ "De media, <b>una de cada ocho</b> críticas.|Ni el que más, Europa Press, pasa de <b>una de cada cinco</b>.|El peldaño de arriba de la escalera… está <b>casi vacío</b>.",
  "Y cuando lo hacen, suena así. El Plural: el plan fiscal de Feijóo, <b>estafa a la clase media</b>.|Vozpópuli: Vox votó en contra de proteger a los agricultores frente a Mercosur.|Mañaneros: el PP votará contra <b>revalorizar las pensiones</b>.",
  "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo.|Y la escalera la subimos o la bajamos nosotros… <b>con cada retuit</b>.",
  "¿Y tú, cuál de los dos tuits del principio <b>habrías compartido</b>?|Míralo todo en <b>medios.victoriano.me</b>",

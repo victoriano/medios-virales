@@ -13,13 +13,13 @@
 [conversational] Sexto, el partido y las elecciones: peleas internas y encuestas. Como Page pidiendo a Sánchez elecciones ya, en El Español.
 [conversational] Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Óscar Puente, en Mañaneros, sobre Ayuso: «He visto poca gente menos preparada para estar en política».
 [calm] Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.
-[conversational] Ahora, la corrupción. Comparamos mil críticas que se hicieron virales con otras mil que no, del mismo medio y sobre el mismo partido.
+[conversational] Ahora, la corrupción. Comparamos mil tuits políticos que se hicieron virales con otros mil que no, del mismo medio y sobre el mismo partido.
 [conversational] En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.
 [serious] Y cuanto más se comparte un tuit, más pesa. En los que pasan de mil retuits... ya es la mitad.
 [curious] ¿Quiere decir eso que castigamos los argumentos? [calm] Pues no.
 [conversational] Fíjate en las críticas de ideas y de gestión. De las que no se hacen virales, el cuarenta y tres por ciento aporta cifras o hechos. De las virales, el cincuenta y tres.
 [calm] O sea, los datos no restan. Lo que premiamos al compartir... es el escándalo.
-[conversational] Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español firmó cincuenta y seis en un año.
+[conversational] Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español tuvo cuarenta y una que se hicieron virales en un año.
 [conversational] Otros vigilan la gestión: cribados de cáncer que no se hicieron, o trenes que no caben por los túneles. Las dos cosas hacen falta.
 [thoughtful] Pero falta una tercera: medios que debatan las ideas de cada partido, con datos y alternativas. Ahí no encontramos a casi nadie.
 [conversational] Las malas prácticas también se pueden medir, y con la misma vara a los dos lados. Comparemos dos programas de tele, en los mismos meses.
@@ -27,8 +27,8 @@
 [conversational] Por ejemplo, cuando recoge al juez Castro diciendo que Ayuso «nació ya pasada de rosca». Aunque también trae casos con datos, como la mujer que murió en Sevilla tras ir doce veces a urgencias.
 [conversational] Horizonte, en Cuatro, va contra un solo bloque en el noventa y tres por ciento, y descalifica sin argumentar el doble. Eso sí: cuando argumenta, trae más datos.
 [conversational] Descalificar sin argumentar es, por ejemplo, la frase «nosotros estábamos por la ideología, y otros estaban por la pasta», sin más. Y aportar datos, que el ADIF reconoce un carril de la vía sin certificado.
-[curious] Y la última pregunta. ¿Cuánto dedican los medios más virales a criticar ideas?
-[serious] Ninguno pasa del doce por ciento. El peldaño de arriba de la escalera... está casi vacío.
+[curious] Y la última pregunta. Contando los cincuenta y seis medios, ¿cuánto dedican a criticar ideas en sus tuits virales?
+[serious] De media, una de cada ocho críticas. Ni el que más, Europa Press, pasa de una de cada cinco. El peldaño de arriba de la escalera... está casi vacío.
 [conversational] Y cuando lo hacen, suena así. El Plural llama estafa a la clase media al plan fiscal de Feijóo. Vozpópuli cuenta que Vox votó en contra de proteger a los agricultores frente a Mercosur. Y Mañaneros, que el PP votará contra revalorizar las pensiones.
 [thoughtful] Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros... con cada retuit.
 [warm] ¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.
