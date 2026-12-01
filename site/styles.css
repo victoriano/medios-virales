@@ -502,6 +502,7 @@ button.dg-b.is-on{outline:2px solid var(--ink);outline-offset:1px}
 .seg button{appearance:none;border:0;border-left:1.5px solid var(--rule);background:transparent;padding:9px 11px;
   font:600 13.5px/1.2 var(--f-sans);color:var(--ink);cursor:pointer;white-space:nowrap}
 .seg button:first-child{border-left:0}
+.seg button .n{font-size:.82em;opacity:.6;margin-left:2px;font-variant-numeric:tabular-nums}
 .seg button:hover{background:var(--hl);color:var(--hl-ink)}
 .seg button.is-on{background:var(--ink);color:var(--bg)}
 .seg button[data-partido="PSOE"].is-on{background:var(--psoe);color:#fff}
@@ -671,6 +672,7 @@ body[data-view="mapa"] main.wrap,body:not([data-view]) main.wrap{padding-top:6px
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #view-mapa .panel-controles{gap:8px 10px;align-items:center}
 .panel-mapa .panel-controles>.ctl{position:relative}
+.panel-mapa #mapa-filtro{max-width:12.5em;text-overflow:ellipsis}
 .relato:not(.is-libre) .panel-mapa .panel-controles{margin:0 0 8px}
 .panel-mapa .panel-controles select,.panel-mapa .ajustes-v{padding:7px 10px;font-size:13px}
 .panel-mapa .ajustes-pop select{padding:9px 12px;font-size:14px}

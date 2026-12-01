@@ -136,6 +136,7 @@ const I18N = {
     })[v]} · ${periodo}`,
     ctlPartido: 'Partido',
     ariaPartido: 'Ver la posición de los medios respecto a un partido',
+    segMedios: 'Medios', segProgramas: 'Programas', segAmbos: 'Ambos', ctlTipo: 'Tipo',
     mapaPartidoTodos: 'Izquierda y derecha',
     mapaFiltroTodos: 'Todos los medios',
     mapaFiltroB200: 'Brecha fiable: 200 con lado en cada serie',
@@ -179,8 +180,8 @@ const I18N = {
     axisMid: '% de los tuits con lado que va a la derecha',
     axisRight: 'todo a la derecha ▶',
     axisYTitle: (periodo) => `Tuits que benefician o perjudican a un partido · ${periodo}`,
-    mapaTitulo: (n) => `Hacia dónde se inclinan ${n} medios españoles en X`,
-    mapaTituloP: (p, n) => `Cómo tratan ${n} medios españoles ${alP(p)} en X`,
+    mapaTitulo: (n, q) => `Hacia dónde se inclinan ${n} ${({ programas: 'programas', todos: 'medios y programas' })[q] || 'medios'} españoles en X`,
+    mapaTituloP: (p, n, q) => `Cómo tratan ${n} ${({ programas: 'programas', todos: 'medios y programas' })[q] || 'medios'} españoles ${alP(p)} en X`,
     cuadIzq: 'Más a la izquierda',
     cuadDer: 'Más a la derecha',
     cuadIzqP: (p) => `En contra ${delP(p)}`,
@@ -462,6 +463,7 @@ const I18N = {
     })[v]} · ${periodo}`,
     ctlPartido: 'Party',
     ariaPartido: 'Show the outlets position towards one party',
+    segMedios: 'Outlets', segProgramas: 'Shows', segAmbos: 'Both', ctlTipo: 'Type',
     mapaPartidoTodos: 'Left and right',
     mapaFiltroTodos: 'All outlets',
     mapaFiltroB200: 'Reliable gap: 200 with clear side in each series',
@@ -505,8 +507,8 @@ const I18N = {
     axisMid: '% of tweets with clear side going right',
     axisRight: 'all to the right ▶',
     axisYTitle: (periodo) => `Tweets that benefit or harm a party · ${periodo}`,
-    mapaTitulo: (n) => `Which way ${n} Spanish outlets lean on X`,
-    mapaTituloP: (p, n) => `How ${n} Spanish outlets treat ${p} on X`,
+    mapaTitulo: (n, q) => `Which way ${n} Spanish ${({ programas: 'shows', todos: 'outlets and shows' })[q] || 'outlets'} lean on X`,
+    mapaTituloP: (p, n, q) => `How ${n} Spanish ${({ programas: 'shows', todos: 'outlets and shows' })[q] || 'outlets'} treat ${p} on X`,
     cuadIzq: 'Leans left',
     cuadDer: 'Leans right',
     cuadIzqP: (p) => `Against ${p}`,
@@ -2673,6 +2675,14 @@ function etiquetasTipo() {
   const cuenta = f => admit.filter(m => pasaCuentas(m, f)).length;
   const base = { todos: 'mapaCuentasTodas', generalistas: 'mapaCuentasGen', programas: 'mapaCuentasProg' };
   for (const op of sel.querySelectorAll(':scope > option')) op.textContent = t(base[op.value], cuenta(op.value));
+  // botones rápidos: medios generalistas, programas o ambos, con su recuento
+  const rot = { generalistas: 'segMedios', programas: 'segProgramas', todos: 'segAmbos' };
+  $$('#mapa-cuentas [data-cuentas]').forEach(b => {
+    const on = b.dataset.cuentas === mapaFiltro;
+    b.innerHTML = `${esc(t(rot[b.dataset.cuentas]))} <span class="n">${cuenta(b.dataset.cuentas)}</span>`;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   // el grupo se crea una vez y después solo se reetiqueta, para no cerrar el desplegable al redibujar
   let grupo = sel.querySelector('optgroup[data-tipos]');
   if (!grupo) {
@@ -3113,7 +3123,7 @@ function renderMapa() {
   if (conCab) {
     const fecha = f => f ? new Date(f + 'T12:00:00').toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' }) : '';
     const ven = INDEX.ventana || {};
-    const titulo = mapaPartido ? t('mapaTituloP', mapaPartido, nf(dibujados)) : t('mapaTitulo', nf(dibujados));
+    const titulo = mapaPartido ? t('mapaTituloP', mapaPartido, nf(dibujados), mapaFiltro) : t('mapaTitulo', nf(dibujados), mapaFiltro);
     const sub = `${tituloPeriodo.charAt(0).toUpperCase()}${tituloPeriodo.slice(1)}. ${res.join(' ')}`;
     const lineas = (texto, porLinea) => {
       const out = []; let act = '';
@@ -4029,6 +4039,14 @@ function watchSystemTheme() {
   $('#mapa-filtro').value = mapaFiltro;
   $('#mapa-filtro').addEventListener('change', e => {
     mapaFiltro = filtrosMapa().includes(e.target.value) ? e.target.value : 'todos';
+    mapaDestacar = '';
+    renderMapa();
+  });
+  $('#mapa-cuentas').addEventListener('click', e => {
+    const b = e.target.closest('[data-cuentas]');
+    if (!b) return;
+    mapaFiltro = b.dataset.cuentas;
+    $('#mapa-filtro').value = mapaFiltro;
     mapaDestacar = '';
     renderMapa();
   });
