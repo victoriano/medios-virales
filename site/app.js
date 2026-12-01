@@ -100,13 +100,14 @@ const I18N = {
     trayAyudaQuitar: 'Pulsa fuera del recorrido o en «Quitar» para volver a ver todos los medios.',
     ctlEjeY: 'Eje vertical',
     ctlAjustes: 'Ejes y tamaño',
-    varCorta: (v) => ({ sem: 'Exceso hacia un lado', con_lado: 'A favor o en contra', ben: 'Lo benefician', perj: 'Lo perjudican', politicos: 'Tuits políticos',
+    varCorta: (v) => ({ sem: 'Exceso hacia un lado', pct: '% político con lado', con_lado: 'A favor o en contra', ben: 'Lo benefician', perj: 'Lo perjudican', politicos: 'Tuits políticos',
                         tuits: 'Tuits muestreados', rt_media: 'Media RT', rt_mediana: 'Mediana RT' })[v],
     ctlTam: 'Tamaño',
     ariaEjeY: 'Variable del eje vertical',
     ariaTam: 'Variable del tamaño de las burbujas',
     varOpcion: (v, p) => ({
       sem: p ? `Exceso semanal a favor o en contra ${delP(p)} (estimado)` : 'Exceso semanal de tuits hacia un lado (estimado)',
+      pct: p ? `% de sus tuits políticos a favor o en contra ${delP(p)}` : '% de sus tuits políticos que toman partido',
       con_lado: p ? `Tuits a favor o en contra ${delP(p)}` : 'Tuits a favor o en contra de un partido',
       ben: p ? `Tuits que benefician ${alP(p)}` : 'Tuits que benefician',
       perj: p ? `Tuits que perjudican ${alP(p)}` : 'Tuits que perjudican',
@@ -117,6 +118,7 @@ const I18N = {
     })[v],
     varDesc: (v, p) => ({
       sem: p ? `tuits por semana que favorecen ${alP(p)} menos los que lo perjudican (o al revés): tuits a favor o en contra por semana, estimados con el ritmo de publicación de la cuenta, por la diferencia entre ambos porcentajes.` : 'tuits por semana hacia el lado al que se inclina el medio, descontados los del otro lado: tuits con lado por semana, estimados con el ritmo de publicación de la cuenta, por la diferencia entre el porcentaje a la derecha y a la izquierda. Un medio equilibrado queda abajo aunque publique mucho.',
+      pct: p ? `de cada 100 tuits políticos del medio, cuántos benefician o perjudican claramente ${alP(p)}.` : 'de cada 100 tuits políticos del medio, cuántos benefician o perjudican claramente a un partido, hacia un lado u otro. El resto son neutros.',
       con_lado: p ? `número de tuits que benefician o perjudican claramente ${alP(p)}.` : 'número de tuits clasificados que benefician o perjudican claramente a un partido.',
       ben: `número de tuits que benefician ${alP(p)}.`,
       perj: `número de tuits que perjudican ${alP(p)}.`,
@@ -127,6 +129,7 @@ const I18N = {
     })[v],
     varTitulo: (v, p, periodo) => `${({
       sem: p ? `Exceso semanal a favor o en contra ${delP(p)} (estimado)` : 'Exceso semanal de tuits hacia un lado (estimado)',
+      pct: p ? `% de tuits políticos a favor o en contra ${delP(p)}` : '% de tuits políticos que toman partido',
       ben: `Tuits que benefician ${alP(p)}`, perj: `Tuits que perjudican ${alP(p)}`,
       politicos: 'Tuits políticos del medio', tuits: 'Tuits muestreados',
       rt_media: 'Media de retuits', rt_mediana: 'Mediana de retuits',
@@ -423,13 +426,14 @@ const I18N = {
     trayAyudaQuitar: 'Click outside the path or on «Remove» to see every outlet again.',
     ctlEjeY: 'Vertical axis',
     ctlAjustes: 'Axis and size',
-    varCorta: (v) => ({ sem: 'Net lean per week', con_lado: 'For or against', ben: 'Benefit it', perj: 'Harm it', politicos: 'Political tweets',
+    varCorta: (v) => ({ sem: 'Net lean per week', pct: '% political taking sides', con_lado: 'For or against', ben: 'Benefit it', perj: 'Harm it', politicos: 'Political tweets',
                         tuits: 'Sampled tweets', rt_media: 'Mean RT', rt_mediana: 'Median RT' })[v],
     ctlTam: 'Size',
     ariaEjeY: 'Vertical axis variable',
     ariaTam: 'Bubble size variable',
     varOpcion: (v, p) => ({
       sem: p ? `Net tweets for or against ${p} per week (estimated)` : 'Net tweets leaning one way per week (estimated)',
+      pct: p ? `% of its political tweets for or against ${p}` : '% of its political tweets that take sides',
       con_lado: p ? `Tweets for or against ${p}` : 'Tweets for or against a party',
       ben: p ? `Tweets that benefit ${p}` : 'Tweets that benefit',
       perj: p ? `Tweets that harm ${p}` : 'Tweets that harm',
@@ -440,6 +444,7 @@ const I18N = {
     })[v],
     varDesc: (v, p) => ({
       sem: p ? `tweets per week favouring ${p} minus those harming it (or the reverse): tweets for or against per week, estimated from the account’s posting rate, times the gap between both shares.` : 'tweets per week towards the side the outlet leans to, net of the other side: tweets taking sides per week, estimated from the account’s posting rate, times the gap between the right and left shares. A balanced outlet stays low however much it posts.',
+      pct: p ? `of every 100 political tweets by the outlet, how many clearly benefit or harm ${p}.` : 'of every 100 political tweets by the outlet, how many clearly benefit or harm a party, in either direction. The rest are neutral.',
       con_lado: p ? `number of tweets that clearly benefit or harm ${p}.` : 'number of classified tweets that clearly benefit or harm a party.',
       ben: `number of tweets that benefit ${p}.`,
       perj: `number of tweets that harm ${p}.`,
@@ -450,6 +455,7 @@ const I18N = {
     })[v],
     varTitulo: (v, p, periodo) => `${({
       sem: p ? `Net tweets for or against ${p} per week (estimated)` : 'Net tweets leaning one way per week (estimated)',
+      pct: p ? `% of political tweets for or against ${p}` : '% of political tweets taking sides',
       ben: `Tweets that benefit ${p}`, perj: `Tweets that harm ${p}`,
       politicos: 'Political tweets by the outlet', tuits: 'Sampled tweets',
       rt_media: 'Mean retweets', rt_mediana: 'Median retweets',
@@ -2505,7 +2511,7 @@ let PARTIDOS_MAPA = null;
 let mapaEjeY = 'sem';
 let mapaTrayectoria = '';
 let mapaTam = 'rt_mediana';
-const VARS_MAPA = ['sem', 'con_lado', 'ben', 'perj', 'politicos', 'tuits', 'rt_media', 'rt_mediana'];
+const VARS_MAPA = ['sem', 'pct', 'con_lado', 'ben', 'perj', 'politicos', 'tuits', 'rt_media', 'rt_mediana'];
 const VARS_PARTIDO = ['ben', 'perj'];
 const VARS_RT = ['rt_media', 'rt_mediana'];
 const MUESTRA_MIN = 5;
@@ -2694,7 +2700,8 @@ const periodoTxt = () => ({
    der son los tuits que lo benefician e izq los que lo perjudican. */
 function valorDe(d, v) {
   if (!d) return 0;
-  const x = { sem: d.sem, con_lado: d.con_lado, ben: d.der, perj: d.izq, politicos: d.politicos != null ? d.politicos : d.juicios,
+  const pol_ = d.politicos != null ? d.politicos : d.juicios;
+  const x = { sem: d.sem, pct: pol_ ? 100 * (d.con_lado || 0) / pol_ : 0, con_lado: d.con_lado, ben: d.der, perj: d.izq, politicos: d.politicos != null ? d.politicos : d.juicios,
               tuits: d.tuits, rt_media: d.rt_media, rt_mediana: d.rt_mediana }[v];
   return Number(x) || 0;
 }
@@ -2881,15 +2888,26 @@ function renderMapa() {
   const conCab = !pw;
   const H = conCab ? lienzo.H + 160 : lienzo.H;
   const M = { t: conCab ? 112 : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
-  const escala = maxYMapa(tray, nodos), yMax = escala.tope;
+  const escala = maxYMapa(tray, nodos);
+  // porcentajes: escala lineal ajustada al rango de los medios en decenas; en los años se
+  // usa de 0 a 100 para que no salte al animar
+  let yMin = 0, yMax = escala.tope;
+  const raiz = mapaEjeY !== 'pct';
+  if (!raiz) {
+    const ys = (tray ? tray.puntos : nodos).map(q => q.y);
+    const fijo = MAPA_ANOS.includes(mapaPeriodo) || !ys.length;
+    yMin = fijo ? 0 : Math.max(0, Math.floor((Math.min(...ys) - 3) / 10) * 10);
+    yMax = fijo ? 100 : Math.min(100, Math.ceil((Math.max(...ys) + 3) / 10) * 10);
+  }
   maxTamMapa = maxVar(mapaTam);
   // eje vertical en raíz cuadrada: los recuentos se amontonan abajo y unos pocos medios
   // llegan muy arriba; la raíz abre la zona baja sin dejar fuera a los grandes
-  const lista = ticksRaiz(yMax);
+  const pasoPct = yMax - yMin > 50 ? 20 : 10;
+  const lista = raiz ? ticksRaiz(yMax) : Array.from({ length: Math.round((yMax - yMin) / pasoPct) + 1 }, (_, i) => yMin + pasoPct * i);
   // márgenes interiores del tamaño de la burbuja mayor: ningún logo pisa los ejes ni sus cifras
   const PADX = R_MAX + 4, PADB = R_MAX + 6, PAD = 32;
   const px = v => M.l + PADX + v / 100 * (W - M.l - M.r - 2 * PADX);
-  const py = v => H - M.b - PADB - Math.sqrt(Math.max(0, Math.min(yMax, v)) / yMax) * (H - M.t - M.b - PAD - PADB);
+  const py = v => H - M.b - PADB - (raiz ? Math.sqrt : (q => q))((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * (H - M.t - M.b - PAD - PADB);
   const mitad = px(50);
 
   const ZONAS = [
@@ -3108,7 +3126,11 @@ function renderMapa() {
     let cab = `<text class="m-titulo" x="18" y="40">${esc(titulo)}</text>`;
     lineas(sub, 118).slice(0, 2).forEach((l, i) => { cab += `<text class="m-sub" x="18" y="${68 + i * 20}">${esc(l)}</text>`; });
     let pie = `<line class="m-sep" x1="18" x2="${W - 18}" y1="${H - M.b + 64}" y2="${H - M.b + 64}"></line>`;
-    const notas = [t('mapaFuente', fecha(ven.desde), fecha(ven.hasta)), mapaPartido ? t('mapaMetodoP', mapaPartido) : t('mapaMetodo')];
+    const metodo = mapaPartido ? t('mapaMetodoP', mapaPartido) : t('mapaMetodo');
+    // la frase de la altura describe la variable elegida en el eje vertical
+    const metodoY = mapaEjeY === 'sem' ? metodo
+      : metodo.replace(/(Altura|Height): .*?(?=(Solo|Only) )/, (_, k) => `${k}: ${t('varDesc', mapaEjeY, mapaPartido)} `);
+    const notas = [t('mapaFuente', fecha(ven.desde), fecha(ven.hasta)), metodoY];
     notas.flatMap(n => lineas(n, 160)).slice(0, 4).forEach((l, i) => {
       pie += `<text class="m-fuente${i === 0 ? ' m-fuente-1' : ''}" x="18" y="${H - M.b + 84 + i * 15}">${esc(l)}</text>`;
     });
@@ -3233,7 +3255,7 @@ function nombresMapa(nodos, { px, py, M, W, H, fijas }) {
 function lineaVars(n) {
   const extra = [...new Set([mapaEjeY, mapaTam])].filter(v => v !== 'con_lado' && v !== 'rt_mediana');
   if (!extra.length) return '';
-  const fmt = v => VARS_RT.includes(v) || v === 'sem' ? decsep(valorDe(n.d, v)) : nf(valorDe(n.d, v));
+  const fmt = v => v === 'pct' ? `${nf(Math.round(valorDe(n.d, v)))} %` : VARS_RT.includes(v) || v === 'sem' ? decsep(valorDe(n.d, v)) : nf(valorDe(n.d, v));
   return `<div class="tv">${extra.map(v => `<b>${t('varOpcion', v, mapaPartido)}</b>: ${fmt(v)}`).join(' · ')}</div>`;
 }
 function etiquetasVariables() {
