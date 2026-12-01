@@ -100,12 +100,13 @@ const I18N = {
     trayAyudaQuitar: 'Pulsa fuera del recorrido o en «Quitar» para volver a ver todos los medios.',
     ctlEjeY: 'Eje vertical',
     ctlAjustes: 'Ejes y tamaño',
-    varCorta: (v) => ({ con_lado: 'A favor o en contra', ben: 'Lo benefician', perj: 'Lo perjudican', politicos: 'Tuits políticos',
+    varCorta: (v) => ({ sem: 'Con lado por semana', con_lado: 'A favor o en contra', ben: 'Lo benefician', perj: 'Lo perjudican', politicos: 'Tuits políticos',
                         tuits: 'Tuits muestreados', rt_media: 'Media RT', rt_mediana: 'Mediana RT' })[v],
     ctlTam: 'Tamaño',
     ariaEjeY: 'Variable del eje vertical',
     ariaTam: 'Variable del tamaño de las burbujas',
     varOpcion: (v, p) => ({
+      sem: p ? `Tuits a favor o en contra ${delP(p)} por semana (estimado)` : 'Tuits con lado por semana (estimado)',
       con_lado: p ? `Tuits a favor o en contra ${delP(p)}` : 'Tuits a favor o en contra de un partido',
       ben: p ? `Tuits que benefician ${alP(p)}` : 'Tuits que benefician',
       perj: p ? `Tuits que perjudican ${alP(p)}` : 'Tuits que perjudican',
@@ -115,6 +116,7 @@ const I18N = {
       rt_mediana: 'Mediana de retuits',
     })[v],
     varDesc: (v, p) => ({
+      sem: p ? `tuits por semana que benefician o perjudican claramente ${alP(p)}: mediana de los meses del periodo, estimada con el ritmo de publicación de la cuenta.` : 'tuits por semana que benefician o perjudican claramente a un partido: mediana de los meses del periodo, estimada con el ritmo de publicación de la cuenta.',
       con_lado: p ? `número de tuits que benefician o perjudican claramente ${alP(p)}.` : 'número de tuits clasificados que benefician o perjudican claramente a un partido.',
       ben: `número de tuits que benefician ${alP(p)}.`,
       perj: `número de tuits que perjudican ${alP(p)}.`,
@@ -124,6 +126,7 @@ const I18N = {
       rt_mediana: p ? `mediana de retuits de los tuits que benefician o perjudican ${alP(p)}.` : 'mediana de retuits de los tuits con lado claro.',
     })[v],
     varTitulo: (v, p, periodo) => `${({
+      sem: p ? `Tuits por semana a favor o en contra ${delP(p)} (mediana estimada)` : 'Tuits con lado por semana (mediana estimada)',
       ben: `Tuits que benefician ${alP(p)}`, perj: `Tuits que perjudican ${alP(p)}`,
       politicos: 'Tuits políticos del medio', tuits: 'Tuits muestreados',
       rt_media: 'Media de retuits', rt_mediana: 'Mediana de retuits',
@@ -168,7 +171,7 @@ const I18N = {
     hist4T: 'El Gobierno es el blanco',
     hist4P: (pctPsoe, nPsoe, nResto, perj, ben, ratio) => `El <strong>${pctPsoe} %</strong> de los tuits políticos tiene al PSOE como partido afectado: ${nPsoe}, más que PP, Vox y Sumar juntos (${nResto}). Y se critica mucho más de lo que se elogia: ${perj} tuits perjudican a un partido frente a ${ben} que lo benefician, <strong>${ratio} a 1</strong>. Como el PSOE gobierna desde junio de 2018, criticar al Gobierno suma a la derecha en este índice.`,
     hist4B: 'Leer los tuits sobre el PSOE',
-    mapaHint: 'Cada medio es un punto. En horizontal, su posición en la escala <strong>izquierda → derecha</strong>: 0 en el borde izquierdo significa que todos sus tuits con lado claro van a la izquierda, 100 que todos van a la derecha y 50 que se reparten por igual. El color sigue la convención española: <span class="rojo">rojo</span> a la izquierda, <span class="azul">azul</span> a la derecha y gris en el centro. La altura es el <strong>número de tuits clasificados que benefician o perjudican a un partido</strong>. El tamaño representa la <strong>mediana de retuits de esos mismos tuits</strong>. El filtro de retuits permite mostrar todos, solo los que tienen 100 RT o más, o comparar ambos subconjuntos. El eje vertical se ajusta al periodo y conserva una escala común durante la animación anual. Pasa el ratón para ver los números y pulsa para abrir sus tuits.',
+    mapaHint: 'Cada medio es un punto. En horizontal, su posición en la escala <strong>izquierda → derecha</strong>: 0 en el borde izquierdo significa que todos sus tuits con lado claro van a la izquierda, 100 que todos van a la derecha y 50 que se reparten por igual. El color sigue la convención española: <span class="rojo">rojo</span> a la izquierda, <span class="azul">azul</span> a la derecha y gris en el centro. La altura es una <strong>estimación de cuántos tuits con lado publica el medio por semana</strong> (mediana de los meses del periodo). El tamaño representa la <strong>mediana de retuits de esos mismos tuits</strong>. El filtro de retuits permite mostrar todos, solo los que tienen 100 RT o más, o comparar ambos subconjuntos. El eje vertical se ajusta al periodo y conserva una escala común durante la animación anual. Pasa el ratón para ver los números y pulsa para abrir sus tuits.',
     axisLeft: '◀ todo a la izquierda',
     axisMid: '% de los tuits con lado que va a la derecha',
     axisRight: 'todo a la derecha ▶',
@@ -183,8 +186,8 @@ const I18N = {
     cuadBajo: 'por debajo de la mediana',
     mapaMediana: (n) => `mediana: ${n}`,
     mapaFuente: (desde, hasta) => `Fuente: tuits de cuentas de medios en X, muestra de hasta 100 por medio y mes (TwitterAPI.io), de ${desde} a ${hasta}, clasificados con IA.`,
-    mapaMetodo: 'Posición: de cada 10 tuits con lado claro, cuántos van a la derecha. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».',
-    mapaMetodoP: (p) => `Posición: de cada 10 tuits sobre ${elP(p)} que toman partido, cuántos lo favorecen. Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».`,
+    mapaMetodo: 'Posición: de cada 10 tuits con lado claro, cuántos van a la derecha. Altura: tuits con lado por semana, estimados con el ritmo de publicación de cada cuenta (mediana mensual). Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».',
+    mapaMetodoP: (p) => `Posición: de cada 10 tuits sobre ${elP(p)} que toman partido, cuántos lo favorecen. Altura: tuits por semana a favor o en contra, estimados con el ritmo de publicación de cada cuenta (mediana mensual). Solo medios con al menos 30 tuits significados. Método completo en «Cómo se ha hecho».`,
     zonaMuyIzq: 'muy a la izquierda',
     zonaIzq: 'a la izquierda',
     zonaEq: 'equilibrio',
@@ -297,7 +300,7 @@ const I18N = {
     metodoPosicionP1: 'Un tuit suma a la izquierda si beneficia a PSOE o Sumar, o si perjudica a PP o Vox. Suma a la derecha si beneficia a PP o Vox, o si perjudica a PSOE o Sumar. Los tuits políticos sin lado claro quedan fuera de este cálculo.',
     metodoPosicionP2: 'La posición del mapa es el porcentaje de tuits con lado claro que cae a la derecha. Cero significa que todos caen a la izquierda, cincuenta indica equilibrio y cien significa que todos caen a la derecha. El índice técnico del ranking expresa la misma relación en una escala de menos uno a más uno.',
     metodoLeerMapa: 'Cómo leer el mapa',
-    metodoLeerMapaP: 'El filtro de retuits permite mostrar todos los tuits, solo los que alcanzan 100 RT o más, o comparar ambos subconjuntos. El aro continuo representa todos los tuits y el discontinuo, los de 100 RT o más. La flecha parte de la posición de todos los tuits y termina en la del subconjunto de 100 RT. La altura es el número absoluto de tuits que benefician o perjudican a un partido. El tamaño de cada burbuja representa la mediana de retuits de esos mismos tuits mediante una escala de raíz cuadrada relativa al máximo, con un tamaño mínimo para que los logos se lean. El eje vertical se ajusta a la ventana seleccionada y mantiene una escala común entre 2018 y 2026 durante la animación.',
+    metodoLeerMapaP: 'El filtro de retuits permite mostrar todos los tuits, solo los que alcanzan 100 RT o más, o comparar ambos subconjuntos. El aro continuo representa todos los tuits y el discontinuo, los de 100 RT o más. La flecha parte de la posición de todos los tuits y termina en la del subconjunto de 100 RT. La altura estima cuántos tuits con lado publica el medio por semana. La muestra no da el volumen real, porque cada día muestreado se pidió una página de 20 tuits y casi siempre había más, así que se estima: el ritmo de publicación de cada día se mide con la hora de sus 20 tuits, se calibra por medio con el contador de tuits de la cuenta entre septiembre y noviembre de 2026 y se multiplica por la parte de tuits con lado de ese mes. La altura es la mediana mensual de ese valor en el periodo. El contador incluye retuits y respuestas, así que puede sobrestimar a las cuentas que retuitean mucho. Con 100 RT o más los medios conservan la altura de todos sus tuits, para que la flecha muestre solo el desplazamiento horizontal. El tamaño de cada burbuja representa la mediana de retuits de esos mismos tuits mediante una escala de raíz cuadrada relativa al máximo, con un tamaño mínimo para que los logos se lean. El eje vertical se ajusta a la ventana seleccionada y mantiene una escala común entre 2018 y 2026 durante la animación.',
     metodoLimites: 'Límites',
     metodoLimitesItems: [
       'Es una muestra estratificada de hasta 100 tuits por medio y mes, no el historial completo de cada cuenta.',
@@ -420,12 +423,13 @@ const I18N = {
     trayAyudaQuitar: 'Click outside the path or on «Remove» to see every outlet again.',
     ctlEjeY: 'Vertical axis',
     ctlAjustes: 'Axis and size',
-    varCorta: (v) => ({ con_lado: 'For or against', ben: 'Benefit it', perj: 'Harm it', politicos: 'Political tweets',
+    varCorta: (v) => ({ sem: 'Taking sides per week', con_lado: 'For or against', ben: 'Benefit it', perj: 'Harm it', politicos: 'Political tweets',
                         tuits: 'Sampled tweets', rt_media: 'Mean RT', rt_mediana: 'Median RT' })[v],
     ctlTam: 'Size',
     ariaEjeY: 'Vertical axis variable',
     ariaTam: 'Bubble size variable',
     varOpcion: (v, p) => ({
+      sem: p ? `Tweets for or against ${p} per week (estimated)` : 'Tweets taking sides per week (estimated)',
       con_lado: p ? `Tweets for or against ${p}` : 'Tweets for or against a party',
       ben: p ? `Tweets that benefit ${p}` : 'Tweets that benefit',
       perj: p ? `Tweets that harm ${p}` : 'Tweets that harm',
@@ -435,6 +439,7 @@ const I18N = {
       rt_mediana: 'Median retweets',
     })[v],
     varDesc: (v, p) => ({
+      sem: p ? `tweets per week that clearly benefit or harm ${p}: median of the months in the period, estimated from the account's posting rate.` : "tweets per week that clearly benefit or harm a party: median of the months in the period, estimated from the account's posting rate.",
       con_lado: p ? `number of tweets that clearly benefit or harm ${p}.` : 'number of classified tweets that clearly benefit or harm a party.',
       ben: `number of tweets that benefit ${p}.`,
       perj: `number of tweets that harm ${p}.`,
@@ -444,6 +449,7 @@ const I18N = {
       rt_mediana: p ? `median retweets of the tweets that benefit or harm ${p}.` : 'median retweets among tweets with a clear side.',
     })[v],
     varTitulo: (v, p, periodo) => `${({
+      sem: p ? `Tweets per week for or against ${p} (estimated median)` : 'Tweets taking sides per week (estimated median)',
       ben: `Tweets that benefit ${p}`, perj: `Tweets that harm ${p}`,
       politicos: 'Political tweets by the outlet', tuits: 'Sampled tweets',
       rt_media: 'Mean retweets', rt_mediana: 'Median retweets',
@@ -488,7 +494,7 @@ const I18N = {
     hist4T: 'The Government is the target',
     hist4P: (pctPsoe, nPsoe, nResto, perj, ben, ratio) => `<strong>${pctPsoe}%</strong> of political tweets have PSOE as the affected party: ${nPsoe}, more than PP, Vox and Sumar combined (${nResto}). And criticism far outweighs praise: ${perj} tweets hurt a party against ${ben} that help one, <strong>${ratio} to 1</strong>. Since PSOE has led the Government since June 2018, criticising the Government counts to the right in this index.`,
     hist4B: 'Read the tweets about PSOE',
-    mapaHint: 'Each outlet is a dot. Horizontally, 0 means all tweets with a clear side go left, 100 means all go right, and 50 is evenly split. Color follows Spanish convention: <span class="rojo">red</span> for left, <span class="azul">blue</span> for right, and gray for center. Height is the <strong>number of classified tweets that benefit or harm a party</strong>. Size represents the <strong>median retweets of those same tweets</strong>. The retweet filter shows all tweets, only tweets with 100+ RT, or compares both subsets. The vertical scale adapts to the selected period and remains fixed during the yearly animation. Hover for figures and click to open the tweets.',
+    mapaHint: 'Each outlet is a dot. Horizontally, 0 means all tweets with a clear side go left, 100 means all go right, and 50 is evenly split. Color follows Spanish convention: <span class="rojo">red</span> for left, <span class="azul">blue</span> for right, and gray for center. Height is an <strong>estimate of how many tweets taking sides the outlet publishes per week</strong> (median of the months in the period). Size represents the <strong>median retweets of those same tweets</strong>. The retweet filter shows all tweets, only tweets with 100+ RT, or compares both subsets. The vertical scale adapts to the selected period and remains fixed during the yearly animation. Hover for figures and click to open the tweets.',
     axisLeft: '◀ all to the left',
     axisMid: '% of tweets with clear side going right',
     axisRight: 'all to the right ▶',
@@ -503,8 +509,8 @@ const I18N = {
     cuadBajo: 'below the median',
     mapaMediana: (n) => `median: ${n}`,
     mapaFuente: (desde, hasta) => `Source: tweets from media accounts on X, sample of up to 100 per outlet and month (TwitterAPI.io), ${desde} to ${hasta}, classified with AI.`,
-    mapaMetodo: 'Position: out of every 10 tweets with a clear side, how many go right. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.',
-    mapaMetodoP: (p) => `Position: out of every 10 tweets about ${p} that take sides, how many favour it. Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.`,
+    mapaMetodo: 'Position: out of every 10 tweets with a clear side, how many go right. Height: tweets taking sides per week, estimated from each account’s posting rate (monthly median). Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.',
+    mapaMetodoP: (p) => `Position: out of every 10 tweets about ${p} that take sides, how many favour it. Height: tweets for or against per week, estimated from each account’s posting rate (monthly median). Only outlets with at least 30 tweets taking sides. Full method in “How it was done”.`,
     zonaMuyIzq: 'far left',
     zonaIzq: 'left',
     zonaEq: 'balanced',
@@ -617,7 +623,7 @@ const I18N = {
     metodoPosicionP1: 'A tweet counts as left if it benefits PSOE or Sumar, or if it harms PP or Vox. It counts as right if it benefits PP or Vox, or if it harms PSOE or Sumar. Political tweets without a clear side are excluded from this calculation.',
     metodoPosicionP2: 'The map position is the percentage of tweets with a clear side that fall to the right. Zero means all fall to the left, fifty indicates balance, and one hundred means all fall to the right. The technical index in the ranking expresses the same relationship on a scale from minus one to plus one.',
     metodoLeerMapa: 'How to read the map',
-    metodoLeerMapaP: 'The retweet filter shows all tweets, only those reaching 100 RT or more, or compares both subsets. The solid ring represents all tweets and the dashed ring represents those with 100+ RT. The arrow starts at the all tweets position and ends at the 100+ RT position. Height is the absolute number of tweets that benefit or harm a party. Bubble size represents the median retweets of those same tweets through a square root scale relative to the maximum, with a minimum size so logos stay readable. The vertical axis adapts to the selected window and keeps a common scale from 2018 to 2026 during the animation.',
+    metodoLeerMapaP: 'The retweet filter shows all tweets, only those reaching 100 RT or more, or compares both subsets. The solid ring represents all tweets and the dashed ring represents those with 100+ RT. The arrow starts at the all tweets position and ends at the 100+ RT position. Height estimates how many tweets taking sides the outlet publishes per week. The sample does not give the real volume, because each sampled day returned one page of 20 tweets and there were almost always more, so it is estimated: each day’s posting rate is measured from the times of its 20 tweets, calibrated per outlet with the account’s tweet counter between September and November 2026, and multiplied by that month’s share of tweets taking sides. Height is the monthly median of that value over the period. The counter includes retweets and replies, so it may overestimate accounts that retweet a lot. With 100+ RT, outlets keep the height of all their tweets, so the arrow only shows the horizontal shift. Bubble size represents the median retweets of those same tweets through a square root scale relative to the maximum, with a minimum size so logos stay readable. The vertical axis adapts to the selected window and keeps a common scale from 2018 to 2026 during the animation.',
     metodoLimites: 'Limitations',
     metodoLimitesItems: [
       'It is a stratified sample of up to 100 tweets per outlet per month, not the complete history of each account.',
@@ -2496,10 +2502,10 @@ let mapaB200 = false;      // solo medios con brecha fiable (AGENTS.md, regla 4)
 let mapaDestacar = '';     // la historia guiada destaca los programas y atenúa el resto
 let mapaPartido = '';
 let PARTIDOS_MAPA = null;
-let mapaEjeY = 'con_lado';
+let mapaEjeY = 'sem';
 let mapaTrayectoria = '';
 let mapaTam = 'rt_mediana';
-const VARS_MAPA = ['con_lado', 'ben', 'perj', 'politicos', 'tuits', 'rt_media', 'rt_mediana'];
+const VARS_MAPA = ['sem', 'con_lado', 'ben', 'perj', 'politicos', 'tuits', 'rt_media', 'rt_mediana'];
 const VARS_PARTIDO = ['ben', 'perj'];
 const VARS_RT = ['rt_media', 'rt_mediana'];
 const MUESTRA_MIN = 5;
@@ -2563,6 +2569,24 @@ function serieDePartido([ben, perj, rt, media], pol) {
     politicos: pol.politicos != null ? pol.politicos : pol.juicios, tuits: pol.tuits,
   };
 }
+/* Tuits con lado por semana, estimados (data/volumen.json, scripts/build_volumen.py):
+   mediana mensual de 7 × ritmo diario calibrado × parte de tuits con lado. */
+let VOL = null;
+function semanaDe(clave, handle, partido) {
+  const f = VOL && VOL.periodos && (VOL.periodos[clave] || {})[handle];
+  const v = f && f[partido || 'lados'];
+  return v ? v[0] : null;
+}
+function anotarVolumen() {
+  if (!POL || !POL.periodos) return;
+  for (const [clave, bloque] of Object.entries(POL.periodos)) {
+    for (const r of bloque.medios || []) {
+      const sem = semanaDe(clave, r.handle);
+      if (r.publicado) r.publicado.sem = sem;
+      if (r.viral) r.viral.sem = sem;
+    }
+  }
+}
 function mediosPeriodoDe(clave) {
   const base = mediosPolDe(clave);
   if (!PARTIDOS_MAPA) return base;
@@ -2585,7 +2609,9 @@ function mediosPeriodoDe(clave) {
     }
     const d = q && q[mapaPartido];
     if (!d) return { handle: r.handle, publicado: null, viral: null, politicos };
-    return { handle: r.handle, publicado: serieDePartido(d[0], r.publicado), viral: serieDePartido(d[1], r.viral), politicos };
+    // con 100 RT o más se conserva la altura de todos los tuits: la flecha solo se mueve en horizontal
+    const sem = semanaDe(clave, r.handle, mapaPartido);
+    return { handle: r.handle, publicado: { ...serieDePartido(d[0], r.publicado), sem }, viral: { ...serieDePartido(d[1], r.viral), sem }, politicos };
   });
   porBase.set(k, filas);
   return filas;
@@ -2660,7 +2686,7 @@ const periodoTxt = () => ({
    der son los tuits que lo benefician e izq los que lo perjudican. */
 function valorDe(d, v) {
   if (!d) return 0;
-  const x = { con_lado: d.con_lado, ben: d.der, perj: d.izq, politicos: d.politicos != null ? d.politicos : d.juicios,
+  const x = { sem: d.sem, con_lado: d.con_lado, ben: d.der, perj: d.izq, politicos: d.politicos != null ? d.politicos : d.juicios,
               tuits: d.tuits, rt_media: d.rt_media, rt_mediana: d.rt_mediana }[v];
   return Number(x) || 0;
 }
@@ -2912,7 +2938,9 @@ function renderMapa() {
           if (libre(k) && !cajasFijas.some(f => k.x < f.x + f.w && f.x < k.x + k.w && k.y < f.y + f.h && f.y < k.y + k.h)) pos = [x0 + dx * haciaDentroX, y0 + dy];
         }
       }
-      const [x, y] = pos || [x0, y0];
+      // sin hueco libre el rótulo se omite: tapar un medio es peor que perder la esquina
+      if (!pos) return;
+      const [x, y] = pos;
       g += `<text class="cuad" x="${x}" y="${y}" text-anchor="${ancla}">${esc(a)}</text>`;
       g += `<text class="cuad cuad-2" x="${x}" y="${y + 15}" text-anchor="${ancla}">${esc(b)}</text>`;
       cajasFijas.push(caja(x, y));
@@ -3182,12 +3210,12 @@ function nombresMapa(nodos, { px, py, M, W, H, fijas }) {
 function lineaVars(n) {
   const extra = [...new Set([mapaEjeY, mapaTam])].filter(v => v !== 'con_lado' && v !== 'rt_mediana');
   if (!extra.length) return '';
-  const fmt = v => VARS_RT.includes(v) ? decsep(valorDe(n.d, v)) : nf(valorDe(n.d, v));
+  const fmt = v => VARS_RT.includes(v) || v === 'sem' ? decsep(valorDe(n.d, v)) : nf(valorDe(n.d, v));
   return `<div class="tv">${extra.map(v => `<b>${t('varOpcion', v, mapaPartido)}</b>: ${fmt(v)}`).join(' · ')}</div>`;
 }
 function etiquetasVariables() {
   const res = $('#ajustes-resumen');
-  const cambios = [mapaSerie !== 'publicado', mapaEjeY !== 'con_lado', mapaTam !== 'rt_mediana', mapaB200].filter(Boolean).length;
+  const cambios = [mapaSerie !== 'publicado', mapaEjeY !== 'sem', mapaTam !== 'rt_mediana', mapaB200].filter(Boolean).length;
   if (res) {
     res.textContent = t('ajustesResumen', cambios);
     res.title = `↕ ${t('varCorta', mapaEjeY)} · ◯ ${t('varCorta', mapaTam)}`;
@@ -3214,8 +3242,8 @@ async function asegurarPartidos() {
   }
 }
 async function fijarVariableMapa(cual, valor) {
-  valor = VARS_MAPA.includes(valor) ? valor : (cual === 'ejeY' ? 'con_lado' : 'rt_mediana');
-  if (valor === 'rt_media' && !(await asegurarPartidos())) valor = cual === 'ejeY' ? 'con_lado' : 'rt_mediana';
+  valor = VARS_MAPA.includes(valor) ? valor : (cual === 'ejeY' ? 'sem' : 'rt_mediana');
+  if (valor === 'rt_media' && !(await asegurarPartidos())) valor = cual === 'ejeY' ? 'sem' : 'rt_mediana';
   if (cual === 'ejeY') mapaEjeY = valor; else mapaTam = valor;
   $(cual === 'ejeY' ? '#mapa-ejey' : '#mapa-tam').value = valor;
   renderMapa();
@@ -3339,7 +3367,7 @@ async function fijarPartidoMapa(valor) {
   mapaPartido = elegido;
   marcarPartido();
   // «beneficia» y «perjudica» solo tienen sentido respecto a un partido
-  if (!elegido && VARS_PARTIDO.includes(mapaEjeY)) { mapaEjeY = 'con_lado'; $('#mapa-ejey').value = mapaEjeY; }
+  if (!elegido && VARS_PARTIDO.includes(mapaEjeY)) { mapaEjeY = 'sem'; $('#mapa-ejey').value = mapaEjeY; }
   if (!elegido && VARS_PARTIDO.includes(mapaTam)) { mapaTam = 'rt_mediana'; $('#mapa-tam').value = mapaTam; }
   renderMapa();
 }
@@ -3348,7 +3376,7 @@ function irAlMapa({ serie = 'publicado', filtro = 'todos', b200 = false, periodo
   pararEvolucion();
   salirRelato(false);
   mapaSerie = serie; mapaFiltro = filtro; mapaB200 = b200; mapaPartido = ''; mapaDestacar = '';
-  mapaEjeY = 'con_lado'; mapaTam = 'rt_mediana'; mapaTrayectoria = '';
+  mapaEjeY = 'sem'; mapaTam = 'rt_mediana'; mapaTrayectoria = '';
   sincronizarControles();
   fijarPeriodoMapa(periodo, true);
   $('.panel-mapa').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3505,7 +3533,7 @@ async function aplicarPaso(i) {
   if (cajonAbierto()) cerrarCajon();
   if (p.partido && !(await asegurarPartidos())) p.partido = '';
   if (turno !== relatoTurno) return;
-  mapaSerie = 'publicado'; mapaB200 = false; mapaEjeY = 'con_lado'; mapaTam = 'rt_mediana';
+  mapaSerie = 'publicado'; mapaB200 = false; mapaEjeY = 'sem'; mapaTam = 'rt_mediana';
   mapaFiltro = p.filtro || 'todos';
   mapaDestacar = p.destacar || '';
   mapaTrayectoria = typeof p.tray === 'function' ? p.tray() : (p.tray || '');
@@ -3943,6 +3971,13 @@ function watchSystemTheme() {
     POL = await pedirJSON('data/polarizacion.json' + VER);
   } catch (err) {
     POL = null;
+  }
+  try {
+    VOL = await pedirJSON('data/volumen.json' + VER);
+    anotarVolumen();
+  } catch (err) {
+    VOL = null;
+    if (mapaEjeY === 'sem') mapaEjeY = 'con_lado';
   }
   asegurarPartidos(); // sin esperar: la tarjeta del mapa lo usa para explicar el lado de cada medio
   $('#mapa-serie').addEventListener('change', e => { mapaSerie = e.target.value; renderMapa(); });
