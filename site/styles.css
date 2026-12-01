@@ -520,9 +520,9 @@ button.dg-b.is-on{outline:2px solid var(--ink);outline-offset:1px}
    pasan por detrás unos tramos invisibles, uno por paso: al cruzar la mitad de la
    pantalla, cada tramo activa su paso. En modo libre la escena vuelve al flujo normal. */
 .relato{position:relative;margin-bottom:8px}
-.relato-escena{position:sticky;top:var(--nav-h,44px);z-index:2;height:calc(100svh - var(--nav-h,44px));
+.relato-escena{position:sticky;top:var(--nav-h,44px);z-index:2;height:calc(100svh - var(--nav-h,44px) - var(--cab-h,0px));
   display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:22px;padding:16px 0 14px}
-.relato-pasos{margin-top:calc(-1 * (100svh - var(--nav-h,44px)));pointer-events:none;visibility:hidden}
+.relato-pasos{margin-top:calc(-1 * (100svh - var(--nav-h,44px) - var(--cab-h,0px)));pointer-events:none;visibility:hidden}
 .relato-paso{height:75svh}
 .relato-paso:last-child{height:130svh}
 .relato-tarjeta{align-self:start;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;
@@ -557,6 +557,8 @@ button.dg-b.is-on{outline:2px solid var(--ink);outline-offset:1px}
 .relato:not(.is-libre) .panel-mapa{margin:0;display:flex;flex-direction:column;min-height:0;min-width:0}
 .relato:not(.is-libre) .panel-mapa .panel-controles{margin:0 0 10px}
 .relato:not(.is-libre) .resumen{display:none}
+/* en la escena basta con los botones rápidos de cuentas: el desplegable de tipo queda para el modo libre */
+.relato:not(.is-libre) .panel-mapa .ctl-cuentas{display:none}
 .relato:not(.is-libre) .mapa-tray{padding:8px 12px;margin:0 0 8px}
 .relato:not(.is-libre) .mapa-tray p{font-size:14.5px}
 .relato:not(.is-libre) .chart-wrap{flex:1 1 0;min-height:0;padding:10px 12px 6px;margin:0}

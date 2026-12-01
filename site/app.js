@@ -2843,7 +2843,7 @@ function filasMapa() {
    los controles: el lienzo toma su proporción y una escala cercana a la real, para
    que textos y logos no encojan. En pantallas estrechas se desliza en horizontal. */
 function lienzoMapa() {
-  const wrap = $('.chart-wrap');
+  const wrap = $('.panel-mapa .chart-wrap');
   const enEscena = wrap && relatoActivo && !$('#relato').classList.contains('is-libre') && currentView === 'mapa';
   if (!enEscena) return { W: 1000, H: 620 };
   const cs = getComputedStyle(wrap);
@@ -3305,7 +3305,7 @@ async function fijarVariableMapa(cual, valor) {
 }
 
 function tipMapa(n, ev) {
-  const tip = $('#mapa-tip'), wrap = $('.chart-wrap');
+  const tip = $('#mapa-tip'), wrap = $('.panel-mapa .chart-wrap');
   const m = n.m;
   const pub = n.serie === 'publicado' ? n.d : n.o;
   const vir = n.serie === 'viral' ? n.d : n.o;
@@ -3638,7 +3638,14 @@ function iniciarRelato() {
   const pasos = $('#relato-pasos');
   pasos.innerHTML = RELATO.map((_, i) => `<div class="relato-paso" data-paso="${i}"></div>`).join('');
   const nav = $('.nav');
-  const fijarNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
+  // la escena ocupa la pantalla que queda bajo la barra y la cabecera, para que el mapa entero
+  // se vea sin scroll al llegar; la cabecera es lo que hay entre la barra y el inicio de la historia
+  const fijarNav = () => {
+    const navH = nav ? nav.offsetHeight : 0, rel = $('#relato');
+    const cab = rel && rel.offsetParent ? Math.max(0, rel.getBoundingClientRect().top + scrollY - navH) : 0;
+    document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    document.documentElement.style.setProperty('--cab-h', Math.min(cab, 160) + 'px');
+  };
   fijarNav();
   // el lienzo de la escena depende del hueco disponible: se redibuja al cambiar el tamaño
   let tRes = null;
@@ -4100,6 +4107,6 @@ function watchSystemTheme() {
   iniciarDescargas();
   route();
   // en pantallas estrechas el mapa se desplaza en horizontal: se abre centrado en el equilibrio
-  const cw = $('.chart-wrap');
+  const cw = $('.panel-mapa .chart-wrap');
   if (cw && cw.scrollWidth > cw.clientWidth) cw.scrollLeft = (cw.scrollWidth - cw.clientWidth) / 2;
 })();
