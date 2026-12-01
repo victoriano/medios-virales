@@ -136,7 +136,6 @@ const I18N = {
     })[v]} · ${periodo}`,
     ctlPartido: 'Partido',
     ariaPartido: 'Ver la posición de los medios respecto a un partido',
-    segMedios: 'Medios', segProgramas: 'Programas', segAmbos: 'Ambos', ctlTipo: 'Tipo',
     mapaPartidoTodos: 'Izquierda y derecha',
     mapaFiltroTodos: 'Todos los medios',
     mapaFiltroB200: 'Brecha fiable: 200 con lado en cada serie',
@@ -463,7 +462,6 @@ const I18N = {
     })[v]} · ${periodo}`,
     ctlPartido: 'Party',
     ariaPartido: 'Show the outlets position towards one party',
-    segMedios: 'Outlets', segProgramas: 'Shows', segAmbos: 'Both', ctlTipo: 'Type',
     mapaPartidoTodos: 'Left and right',
     mapaFiltroTodos: 'All outlets',
     mapaFiltroB200: 'Reliable gap: 200 with clear side in each series',
@@ -2530,9 +2528,12 @@ function actualizarPlay() {
 }
 
 function pararEvolucion() {
-  if (mapaTimer !== null) clearInterval(mapaTimer);
+  const animando = mapaTimer !== null;
+  if (animando) clearInterval(mapaTimer);
   mapaTimer = null;
   actualizarPlay();
+  // al parar, el eje deja la escala común de la animación y se ajusta al año que queda
+  if (animando && currentView === 'mapa') renderMapa();
 }
 
 function fijarPeriodoMapa(valor, manual = false) {
@@ -2548,13 +2549,13 @@ function fijarPeriodoMapa(valor, manual = false) {
 
 function reproducirEvolucion() {
   if (mapaTimer !== null) { pararEvolucion(); return; }
-  fijarPeriodoMapa('2018');
+  // el temporizador se crea antes del primer año, para que ya use la escala común
   mapaTimer = setInterval(() => {
     const actual = MAPA_ANOS.indexOf(mapaPeriodo);
     if (actual >= MAPA_ANOS.length - 1) { pararEvolucion(); return; }
     fijarPeriodoMapa(MAPA_ANOS[actual + 1]);
   }, 1450);
-  actualizarPlay();
+  fijarPeriodoMapa('2018');
 }
 
 function mediosPolDe(clave) {
@@ -2675,14 +2676,6 @@ function etiquetasTipo() {
   const cuenta = f => admit.filter(m => pasaCuentas(m, f)).length;
   const base = { todos: 'mapaCuentasTodas', generalistas: 'mapaCuentasGen', programas: 'mapaCuentasProg' };
   for (const op of sel.querySelectorAll(':scope > option')) op.textContent = t(base[op.value], cuenta(op.value));
-  // botones rápidos: medios generalistas, programas o ambos, con su recuento
-  const rot = { generalistas: 'segMedios', programas: 'segProgramas', todos: 'segAmbos' };
-  $$('#mapa-cuentas [data-cuentas]').forEach(b => {
-    const on = b.dataset.cuentas === mapaFiltro;
-    b.innerHTML = `${esc(t(rot[b.dataset.cuentas]))} <span class="n">${cuenta(b.dataset.cuentas)}</span>`;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
   // el grupo se crea una vez y después solo se reetiqueta, para no cerrar el desplegable al redibujar
   let grupo = sel.querySelector('optgroup[data-tipos]');
   if (!grupo) {
@@ -2716,12 +2709,20 @@ function valorDe(d, v) {
   return Number(x) || 0;
 }
 // máximo de una variable en la ventana; en los años se mira 2018 a 2026 para que la escala no salte al animar
+let metasMapa = null;
+function metaMapa(handle) {
+  if (!metasMapa || metasMapa.src !== INDEX) metasMapa = { src: INDEX, m: new Map(INDEX.medios.map(m => [m.handle.toLowerCase(), m])) };
+  return metasMapa.m.get(handle.toLowerCase());
+}
+// máximo de las cuentas que pasan el filtro de cuentas
 function maxVar(v, anual = false) {
   const claves = anual || MAPA_ANOS.includes(mapaPeriodo) ? MAPA_ANOS : [mapaPeriodo];
   const series = mapaSerie === 'ambas' ? ['publicado', 'viral'] : [mapaSerie];
   let maximo = 1;
   for (const clave of claves) {
     for (const medio of mediosPeriodoDe(clave)) {
+      const meta = metaMapa(medio.handle);
+      if (!meta || (meta.izq || 0) + (meta.der || 0) < SIGNIFICADOS_MIN || !pasaCuentas(meta)) continue;
       for (const serie of series) maximo = Math.max(maximo, valorDe(medio[serie], v));
     }
   }
@@ -2775,9 +2776,9 @@ function ticksRaiz(tope) {
 function maxYMapa(tray, nodos) {
   // con un recorrido abierto fuera de un año solo se dibuja ese medio, así que el eje se ajusta a él
   if (tray && tray.puntos.length && !MAPA_ANOS.includes(mapaPeriodo)) return escalaY(Math.max(1, ...tray.puntos.map(q => q.y)));
-  // fuera de los años el eje se ajusta a los medios que pasan los filtros; en los años
-  // se mira 2018 a 2026 completo para que la escala no salte al animar
-  if (!tray && !MAPA_ANOS.includes(mapaPeriodo) && nodos.length) return escalaY(Math.max(1, ...nodos.map(n => n.y)));
+  // el eje se ajusta a los medios dibujados; solo mientras se anima por años se mira
+  // 2018 a 2026 completo, para que la escala no salte de un año a otro
+  if (!tray && mapaTimer === null && nodos.length) return escalaY(Math.max(1, ...nodos.map(n => n.y)));
   return escalaY(maxVar(mapaEjeY, !!tray));
 }
 
@@ -2899,13 +2900,13 @@ function renderMapa() {
   const H = conCab ? lienzo.H + 160 : lienzo.H;
   const M = { t: conCab ? 112 : 46, r: 54, b: conCab ? 140 : 66, l: 82 };
   const escala = maxYMapa(tray, nodos);
-  // porcentajes: escala lineal ajustada al rango de los medios en decenas; en los años se
-  // usa de 0 a 100 para que no salte al animar
+  // porcentajes: escala lineal ajustada al rango de los medios en decenas; al animar por
+  // años va de 0 a 100 para que no salte
   let yMin = 0, yMax = escala.tope;
   const raiz = mapaEjeY !== 'pct';
   if (!raiz) {
     const ys = (tray ? tray.puntos : nodos).map(q => q.y);
-    const fijo = MAPA_ANOS.includes(mapaPeriodo) || !ys.length;
+    const fijo = mapaTimer !== null || !ys.length;
     yMin = fijo ? 0 : Math.max(0, Math.floor((Math.min(...ys) - 3) / 10) * 10);
     yMax = fijo ? 100 : Math.min(100, Math.ceil((Math.max(...ys) + 3) / 10) * 10);
   }
@@ -4046,14 +4047,6 @@ function watchSystemTheme() {
   $('#mapa-filtro').value = mapaFiltro;
   $('#mapa-filtro').addEventListener('change', e => {
     mapaFiltro = filtrosMapa().includes(e.target.value) ? e.target.value : 'todos';
-    mapaDestacar = '';
-    renderMapa();
-  });
-  $('#mapa-cuentas').addEventListener('click', e => {
-    const b = e.target.closest('[data-cuentas]');
-    if (!b) return;
-    mapaFiltro = b.dataset.cuentas;
-    $('#mapa-filtro').value = mapaFiltro;
     mapaDestacar = '';
     renderMapa();
   });
