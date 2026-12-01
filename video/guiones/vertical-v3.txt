@@ -5,7 +5,7 @@
 [thoughtful] En el primer capítulo vimos a quién critica cada medio. En este queremos ver otra cosa... cómo lo critica.
 [conversational] Para eso hemos clasificado miles de críticas políticas que los medios publican en X, según qué le reprochan al partido.
 [conversational] Y las hemos ordenado en una escalera de siete peldaños, de lo que más habla de gobernar a lo que menos. Vamos uno a uno.
-[conversational] Arriba, las críticas a sus ideas: qué haría con el país. Por ejemplo, Borrell en El Español: «¿Por qué va a tener derecho a voto quien no ha pisado nunca España?», sobre la ley de nietos.
+[conversational] Arriba, las críticas a sus ideas: qué haría con el país, y si funcionaría. Por ejemplo, El Plural, con datos del Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB entre dos mil veintidós y dos mil veinticuatro. Frente al discurso de Vox.
 [conversational] Segundo, la gestión: cómo lo hizo. El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama.
 [conversational] Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Como el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos».
 [conversational] Cuarto, la corrupción. La SER informa de que Vox ha desviado casi trece millones de euros a la fundación que preside Abascal.
