@@ -2852,7 +2852,24 @@ function filasMapa() {
 function lienzoMapa() {
   const wrap = $('.panel-mapa .chart-wrap');
   const enEscena = wrap && relatoActivo && !$('#relato').classList.contains('is-libre') && currentView === 'mapa';
-  if (!enEscena) return { W: 1000, H: 620 };
+  const svgMapa = $('#mapa');
+  if (svgMapa) svgMapa.style.maxWidth = '';
+  if (!enEscena) {
+    // fuera de la escena, en escritorio, el mapa se ve entero sin scroll: el lienzo toma la
+    // proporción del hueco entre el inicio del mapa y el pie de la ventana (el SVG se escala
+    // al ancho); si haría falta aplastarlo demasiado, se estrecha el SVG en su lugar
+    const W = 1000, CAB = 160, H_MIN = 470;
+    if (!wrap || !svgMapa || currentView !== 'mapa' || innerWidth < 900) return { W, H: 620 };
+    const cs = getComputedStyle(wrap);
+    const ancho = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const arriba = svgMapa.getBoundingClientRect().top + scrollY;
+    if (ancho < 300) return { W, H: 620 };
+    const hueco = Math.max(360, innerHeight - arriba - 14);
+    const H = Math.round(hueco * W / ancho) - CAB;
+    if (H >= H_MIN) return { W, H: Math.min(620, H) };
+    svgMapa.style.maxWidth = `${Math.floor(hueco * W / (H_MIN + CAB))}px`;
+    return { W, H: H_MIN };
+  }
   const cs = getComputedStyle(wrap);
   const cw = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const ch = wrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -3661,7 +3678,7 @@ function iniciarRelato() {
   addEventListener('resize', () => {
     fijarNav();
     clearTimeout(tRes);
-    tRes = setTimeout(() => { if (currentView === 'mapa' && relatoActivo) renderMapa(); }, 150);
+    tRes = setTimeout(() => { if (currentView === 'mapa') renderMapa(); }, 150);
   });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entradas => {

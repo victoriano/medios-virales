@@ -279,7 +279,7 @@ td.c-dec{min-width:210px}
 }
 .chart-wrap{position:relative;overflow-x:auto;margin:0 0 4px;padding:18px 18px 8px;background:var(--panel);
   border:1.5px solid var(--rule);border-radius:var(--radio);box-shadow:var(--sombra)}
-#mapa{display:block;width:100%;min-width:780px;height:auto;overflow:visible}
+#mapa{display:block;width:100%;min-width:780px;height:auto;overflow:visible;margin:0 auto}
 #mapa .burbuja{cursor:pointer;transition:filter .12s}
 #mapa .burbuja:hover{filter:drop-shadow(3px 3px 0 var(--sombra-c))}
 #mapa .burbuja image{pointer-events:none}
