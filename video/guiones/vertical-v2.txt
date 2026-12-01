@@ -1,0 +1,25 @@
+[curious] Mira estos dos tuits. Son del mismo medio, okdiario... y hablan del mismo político, Zapatero, con un día de diferencia.
+[conversational] El primero critica su gestión, y lo hace con un dato: catorce mil quinientos millones perdidos al vender oro del Banco de España.
+[conversational] El segundo es un escándalo: las imágenes del registro de su despacho. [curious] ¿Cuál crees que se compartió más?
+[conversational] Ganó el escándalo. Casi el doble de retuits: seis mil setecientos, frente a tres mil seiscientos.
+[thoughtful] En el primer capítulo vimos a quién critica cada medio. En este queremos ver otra cosa... cómo lo critica.
+[conversational] Para eso hemos clasificado miles de críticas políticas que los medios publican en X, según qué le reprochan al partido.
+[conversational] Y las hemos ordenado en una escalera de siete peldaños. Arriba, las críticas a sus ideas: qué haría con el país. Después, a su gestión: cómo le fue con los trenes, o con los hospitales.
+[conversational] En medio están las reglas del juego, la corrupción y los pactos. Y abajo, las peleas de partido y los ataques personales, que hablan de la persona y no de lo que hace.
+[calm] Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.
+[conversational] Ahora, la corrupción. Comparamos mil críticas que se hicieron virales con otras mil que no, del mismo medio y sobre el mismo partido.
+[conversational] En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.
+[serious] Y cuanto más se comparte un tuit, más pesa. En los que pasan de mil retuits... ya es la mitad.
+[curious] ¿Quiere decir eso que castigamos los argumentos? [calm] Pues no.
+[conversational] Fíjate en las críticas de ideas y de gestión. De las que no se hacen virales, el cuarenta y tres por ciento aporta cifras o hechos. De las virales, el cincuenta y tres.
+[calm] O sea, los datos no restan. Lo que premiamos al compartir... es el escándalo.
+[conversational] Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español firmó cincuenta y seis en un año.
+[conversational] Otros vigilan la gestión: cribados de cáncer que no se hicieron, o trenes que no caben por los túneles. Las dos cosas hacen falta.
+[thoughtful] Pero falta una tercera: medios que debatan las ideas de cada partido, con datos y alternativas. Ahí no encontramos a casi nadie.
+[conversational] Las malas prácticas también se pueden medir, y con la misma vara a los dos lados. Comparemos dos programas de tele, en los mismos meses.
+[conversational] Malas Lenguas, en la tele pública, va contra un solo bloque en el setenta y siete por ciento de sus críticas. Y es el que más ataca a personas: un catorce por ciento.
+[conversational] Horizonte, en Cuatro, va contra un solo bloque en el noventa y tres por ciento, y descalifica sin argumentar el doble. Eso sí: cuando argumenta, trae más datos.
+[curious] Y la última pregunta. ¿Cuánto dedican los medios más virales a criticar ideas?
+[serious] Ninguno pasa del doce por ciento. El peldaño de arriba de la escalera... está casi vacío.
+[thoughtful] Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros... con cada retuit.
+[warm] ¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.

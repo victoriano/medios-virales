@@ -1,5 +1,8 @@
 // Renderiza index.html a MP4 vertical (1080x1920) fotograma a fotograma.
 // Uso: node render.js salida.mp4 [fps] [desde] [hasta]
+// Si existe voz.wav (de tiempos.py), la mete como pista de audio del mismo tramo.
+// La línea de tiempo se avanza fotograma a fotograma: saltar de golpe a un segundo lejano
+// puede dejar el navegador colgado.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -14,8 +17,11 @@ const path = require('path');
   await page.waitForTimeout(300);
   const total = await page.evaluate(() => window.TOTAL);
   const from = +(process.argv[4] || 0), to = +(process.argv[5] || total);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', out],
+  const voz = path.resolve(__dirname, 'voz.wav');
+  const audio = require('fs').existsSync(voz)
+    ? ['-ss', String(from), '-t', String(to - from), '-i', voz, '-c:a', 'aac', '-b:a', '160k'] : [];
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', ...audio,
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', '-shortest', out],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.round((to - from) * fps);
   for (let i = 0; i < n; i++) {

@@ -62,3 +62,29 @@ Boson pide acreditar «Boson AI's Higgs Audio».
 
 Los MP4 no se versionan (~9 MB cada uno). Los últimos están en `~/Code/mediabias/video/` del Mac
 y en la rama original de `victorianoAI`.
+
+## Vídeo 2 vertical: «Cómo critican los medios» (`vertical/`)
+
+Vídeo vertical (1080×1920, ~4,5 min) sobre la escalera de la crítica: gancho con dos tuits de
+okdiario, la escalera de siete peldaños, el peso de la corrupción según la viralidad, los datos en
+las críticas, las funciones de los medios, Malas Lenguas frente a Horizonte y el peldaño de ideas.
+Es HTML + GSAP, sincronizado con la locución.
+
+1. Guion en `guiones/vertical-v2.txt`, una frase por línea con etiquetas de tono de ElevenLabs v3.
+2. Locución en `voces/tomas-aguirre-vertical/vo01.mp3 … vo25.mp3`: voz de catálogo «Tomás Aguirre»
+   (ElevenLabs `eleven_v3`, vía Magnific), estabilidad 0,4, velocidad 1,15, bordes de silencio recortados.
+3. Tiempos y pista de voz:
+   ```bash
+   cd video/vertical && python3 tiempos.py
+   ```
+   Escribe `tiempos.js` (inicio y fin de cada frase, que usa `index.html` para escenas, animaciones
+   y subtítulos) y `voz.wav` (no se versiona). Si cambias una frase, regenera su clip y vuelve a correrlo.
+4. Render a MP4 con la voz (Node y ffmpeg; Playwright instalado donde lo encuentre `NODE_PATH`):
+   ```bash
+   node render.js como-critican.mp4 30
+   ```
+
+Los subtítulos están en `SUBS` dentro de `index.html`, con las cifras en número; los trozos se
+separan con `|` y cada uno dura lo que le toca por número de letras. La línea de tiempo no admite
+saltos grandes de golpe (el navegador se cuelga): para revisar un momento concreto, avanza poco a poco.
+Las cifras son provisionales: clasificación automática sin revisión humana.
