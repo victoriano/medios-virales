@@ -825,3 +825,14 @@ body[data-view="mapa"] main.wrap,body:not([data-view]) main.wrap{padding-top:6px
 #view-ranking .panel-head{justify-content:flex-start;gap:12px 14px}
 #view-ranking .panel-head h2{margin-right:auto}
 .rank-logo{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rule);background:var(--panel);flex:none;object-fit:cover}
+
+/* controles del mapa: todos a la misma altura y centrados en la fila */
+#view-mapa .panel-mapa .panel-controles{align-items:center}
+.panel-mapa .panel-controles .seg,.panel-mapa .panel-controles select,.panel-mapa .ajustes-v,
+.panel-mapa .panel-controles .descarga,.panel-mapa .panel-controles .relato-volver,.panel-mapa #mapa-play{
+  height:34px;box-sizing:border-box;margin-top:0;margin-bottom:0}
+.panel-mapa .ajustes-v,.panel-mapa .panel-controles .descarga,.panel-mapa #mapa-play,.relato.is-libre .panel-mapa .panel-controles .relato-volver{
+  display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+.panel-mapa .panel-controles .seg button{height:100%;padding-top:0;padding-bottom:0}
+.panel-mapa .mapa-ajustes summary{display:block}
+.panel-mapa .mapa-ajustes{gap:0}
