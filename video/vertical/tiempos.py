@@ -19,10 +19,10 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 VOCES = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI.parent / "voces" / "tomas-aguirre-vertical"
-GUION = Path(sys.argv[2]) if len(sys.argv) > 2 else AQUI.parent / "guiones" / "vertical-v2.txt"
+GUION = Path(sys.argv[2]) if len(sys.argv) > 2 else AQUI.parent / "guiones" / "vertical-v3.txt"
 
 # escena de cada frase, en orden (s1 gancho … s9 cierre)
-ESCENAS = ["s1"] * 4 + ["s2"] + ["s3"] * 4 + ["s4"] * 3 + ["s5"] * 3 + ["s6"] * 3 + ["s7"] * 3 + ["s8"] * 2 + ["s9"] * 2
+ESCENAS = ["s1"] * 4 + ["s2"] + ["s3"] * 10 + ["s4"] * 3 + ["s5"] * 3 + ["s6"] * 3 + ["s7"] * 5 + ["s8"] * 3 + ["s9"] * 2
 INICIO, PAUSA, PAUSA_ESCENA, FINAL = 0.8, 0.55, 1.3, 2.5
 
 

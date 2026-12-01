@@ -52,153 +52,225 @@ window.VO = [
 "i": 6,
 "escena": "s3",
 "t0": 61.76,
-"t1": 78.15,
-"texto": "Y las hemos ordenado en una escalera de siete peldaños. Arriba, las críticas a sus ideas: qué haría con el país. Después, a su gestión: cómo le fue con los trenes, o con los hospitales.",
+"t1": 71.84,
+"texto": "Y las hemos ordenado en una escalera de siete peldaños, de lo que más habla de gobernar a lo que menos. Vamos uno a uno.",
 "clip": "vo07.mp3"
 },
 {
 "i": 7,
 "escena": "s3",
-"t0": 78.7,
-"t1": 88.7,
-"texto": "En medio están las reglas del juego, la corrupción y los pactos. Y abajo, las peleas de partido y los ataques personales, que hablan de la persona y no de lo que hace.",
+"t0": 72.39,
+"t1": 85.51,
+"texto": "Arriba, las críticas a sus ideas: qué haría con el país. Por ejemplo, Borrell en El Español: «¿Por qué va a tener derecho a voto quien no ha pisado nunca España?», sobre la ley de nietos.",
 "clip": "vo08.mp3"
 },
 {
 "i": 8,
 "escena": "s3",
-"t0": 89.25,
-"t1": 99.89,
-"texto": "Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
+"t0": 86.06,
+"t1": 96.14,
+"texto": "Segundo, la gestión: cómo lo hizo. El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama.",
 "clip": "vo09.mp3"
 },
 {
 "i": 9,
-"escena": "s4",
-"t0": 101.19,
-"t1": 111.99,
-"texto": "Ahora, la corrupción. Comparamos mil críticas que se hicieron virales con otras mil que no, del mismo medio y sobre el mismo partido.",
+"escena": "s3",
+"t0": 96.69,
+"t1": 107.32,
+"texto": "Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Como el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos».",
 "clip": "vo10.mp3"
 },
 {
 "i": 10,
-"escena": "s4",
-"t0": 112.54,
-"t1": 119.23,
-"texto": "En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.",
+"escena": "s3",
+"t0": 107.87,
+"t1": 115.45,
+"texto": "Cuarto, la corrupción. La SER informa de que Vox ha desviado casi trece millones de euros a la fundación que preside Abascal.",
 "clip": "vo11.mp3"
 },
 {
 "i": 11,
-"escena": "s4",
-"t0": 119.78,
-"t1": 129.38,
-"texto": "Y cuanto más se comparte un tuit, más pesa. En los que pasan de mil retuits… ya es la mitad.",
+"escena": "s3",
+"t0": 116.0,
+"t1": 126.62,
+"texto": "Quinto, los pactos: con quién se junta cada uno. En elDiario.es, Maíllo le dice a Moreno Bonilla: «Usted es Vox sonriente, pero Vox».",
 "clip": "vo12.mp3"
 },
 {
 "i": 12,
-"escena": "s5",
-"t0": 130.68,
-"t1": 134.84,
-"texto": "¿Quiere decir eso que castigamos los argumentos? Pues no.",
+"escena": "s3",
+"t0": 127.17,
+"t1": 137.49,
+"texto": "Sexto, el partido y las elecciones: peleas internas y encuestas. Como Page pidiendo a Sánchez elecciones ya, en El Español.",
 "clip": "vo13.mp3"
 },
 {
 "i": 13,
-"escena": "s5",
-"t0": 135.39,
-"t1": 145.23,
-"texto": "Fíjate en las críticas de ideas y de gestión. De las que no se hacen virales, el cuarenta y tres por ciento aporta cifras o hechos. De las virales, el cincuenta y tres.",
+"escena": "s3",
+"t0": 138.04,
+"t1": 152.6,
+"texto": "Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Óscar Puente, en Mañaneros, sobre Ayuso: «He visto poca gente menos preparada para estar en política».",
 "clip": "vo14.mp3"
 },
 {
 "i": 14,
-"escena": "s5",
-"t0": 145.78,
-"t1": 153.22,
-"texto": "O sea, los datos no restan. Lo que premiamos al compartir… es el escándalo.",
+"escena": "s3",
+"t0": 153.15,
+"t1": 163.79,
+"texto": "Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
 "clip": "vo15.mp3"
 },
 {
 "i": 15,
-"escena": "s6",
-"t0": 154.52,
-"t1": 164.52,
-"texto": "Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español firmó cincuenta y seis en un año.",
+"escena": "s4",
+"t0": 165.09,
+"t1": 175.89,
+"texto": "Ahora, la corrupción. Comparamos mil críticas que se hicieron virales con otras mil que no, del mismo medio y sobre el mismo partido.",
 "clip": "vo16.mp3"
 },
 {
 "i": 16,
-"escena": "s6",
-"t0": 165.07,
-"t1": 173.95,
-"texto": "Otros vigilan la gestión: cribados de cáncer que no se hicieron, o trenes que no caben por los túneles. Las dos cosas hacen falta.",
+"escena": "s4",
+"t0": 176.44,
+"t1": 183.13,
+"texto": "En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.",
 "clip": "vo17.mp3"
 },
 {
 "i": 17,
-"escena": "s6",
-"t0": 174.5,
-"t1": 185.26,
-"texto": "Pero falta una tercera: medios que debatan las ideas de cada partido, con datos y alternativas. Ahí no encontramos a casi nadie.",
+"escena": "s4",
+"t0": 183.68,
+"t1": 193.28,
+"texto": "Y cuanto más se comparte un tuit, más pesa. En los que pasan de mil retuits… ya es la mitad.",
 "clip": "vo18.mp3"
 },
 {
 "i": 18,
-"escena": "s7",
-"t0": 186.56,
-"t1": 196.24,
-"texto": "Las malas prácticas también se pueden medir, y con la misma vara a los dos lados. Comparemos dos programas de tele, en los mismos meses.",
+"escena": "s5",
+"t0": 194.58,
+"t1": 198.74,
+"texto": "¿Quiere decir eso que castigamos los argumentos? Pues no.",
 "clip": "vo19.mp3"
 },
 {
 "i": 19,
-"escena": "s7",
-"t0": 196.79,
-"t1": 210.31,
-"texto": "Malas Lenguas, en la tele pública, va contra un solo bloque en el setenta y siete por ciento de sus críticas. Y es el que más ataca a personas: un catorce por ciento.",
+"escena": "s5",
+"t0": 199.29,
+"t1": 209.12,
+"texto": "Fíjate en las críticas de ideas y de gestión. De las que no se hacen virales, el cuarenta y tres por ciento aporta cifras o hechos. De las virales, el cincuenta y tres.",
 "clip": "vo20.mp3"
 },
 {
 "i": 20,
-"escena": "s7",
-"t0": 210.86,
-"t1": 222.11,
-"texto": "Horizonte, en Cuatro, va contra un solo bloque en el noventa y tres por ciento, y descalifica sin argumentar el doble. Eso sí: cuando argumenta, trae más datos.",
+"escena": "s5",
+"t0": 209.67,
+"t1": 217.11,
+"texto": "O sea, los datos no restan. Lo que premiamos al compartir… es el escándalo.",
 "clip": "vo21.mp3"
 },
 {
 "i": 21,
-"escena": "s8",
-"t0": 223.41,
-"t1": 230.85,
-"texto": "Y la última pregunta. ¿Cuánto dedican los medios más virales a criticar ideas?",
+"escena": "s6",
+"t0": 218.41,
+"t1": 228.41,
+"texto": "Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español firmó cincuenta y seis en un año.",
 "clip": "vo22.mp3"
 },
 {
 "i": 22,
-"escena": "s8",
-"t0": 231.4,
-"t1": 240.82,
-"texto": "Ninguno pasa del doce por ciento. El peldaño de arriba de la escalera… está casi vacío.",
+"escena": "s6",
+"t0": 228.96,
+"t1": 237.84,
+"texto": "Otros vigilan la gestión: cribados de cáncer que no se hicieron, o trenes que no caben por los túneles. Las dos cosas hacen falta.",
 "clip": "vo23.mp3"
 },
 {
 "i": 23,
-"escena": "s9",
-"t0": 242.12,
-"t1": 257.16,
-"texto": "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros… con cada retuit.",
+"escena": "s6",
+"t0": 238.39,
+"t1": 249.16,
+"texto": "Pero falta una tercera: medios que debatan las ideas de cada partido, con datos y alternativas. Ahí no encontramos a casi nadie.",
 "clip": "vo24.mp3"
 },
 {
 "i": 24,
-"escena": "s9",
-"t0": 257.71,
-"t1": 267.47,
-"texto": "¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.",
+"escena": "s7",
+"t0": 250.46,
+"t1": 260.14,
+"texto": "Las malas prácticas también se pueden medir, y con la misma vara a los dos lados. Comparemos dos programas de tele, en los mismos meses.",
 "clip": "vo25.mp3"
+},
+{
+"i": 25,
+"escena": "s7",
+"t0": 260.69,
+"t1": 274.21,
+"texto": "Malas Lenguas, en la tele pública, va contra un solo bloque en el setenta y siete por ciento de sus críticas. Y es el que más ataca a personas: un catorce por ciento.",
+"clip": "vo26.mp3"
+},
+{
+"i": 26,
+"escena": "s7",
+"t0": 274.76,
+"t1": 286.92,
+"texto": "Por ejemplo, cuando recoge al juez Castro diciendo que Ayuso «nació ya pasada de rosca». Aunque también trae casos con datos, como la mujer que murió en Sevilla tras ir doce veces a urgencias.",
+"clip": "vo27.mp3"
+},
+{
+"i": 27,
+"escena": "s7",
+"t0": 287.47,
+"t1": 298.72,
+"texto": "Horizonte, en Cuatro, va contra un solo bloque en el noventa y tres por ciento, y descalifica sin argumentar el doble. Eso sí: cuando argumenta, trae más datos.",
+"clip": "vo28.mp3"
+},
+{
+"i": 28,
+"escena": "s7",
+"t0": 299.27,
+"t1": 314.39,
+"texto": "Descalificar sin argumentar es, por ejemplo, la frase «nosotros estábamos por la ideología, y otros estaban por la pasta», sin más. Y aportar datos, que el ADIF reconoce un carril de la vía sin certificado.",
+"clip": "vo29.mp3"
+},
+{
+"i": 29,
+"escena": "s8",
+"t0": 315.69,
+"t1": 323.13,
+"texto": "Y la última pregunta. ¿Cuánto dedican los medios más virales a criticar ideas?",
+"clip": "vo30.mp3"
+},
+{
+"i": 30,
+"escena": "s8",
+"t0": 323.68,
+"t1": 333.1,
+"texto": "Ninguno pasa del doce por ciento. El peldaño de arriba de la escalera… está casi vacío.",
+"clip": "vo31.mp3"
+},
+{
+"i": 31,
+"escena": "s8",
+"t0": 333.65,
+"t1": 351.17,
+"texto": "Y cuando lo hacen, suena así. El Plural llama estafa a la clase media al plan fiscal de Feijóo. Vozpópuli cuenta que Vox votó en contra de proteger a los agricultores frente a Mercosur. Y Mañaneros, que el PP votará contra revalorizar las pensiones.",
+"clip": "vo32.mp3"
+},
+{
+"i": 32,
+"escena": "s9",
+"t0": 352.47,
+"t1": 367.51,
+"texto": "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros… con cada retuit.",
+"clip": "vo33.mp3"
+},
+{
+"i": 33,
+"escena": "s9",
+"t0": 368.06,
+"t1": 377.82,
+"texto": "¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.",
+"clip": "vo34.mp3"
 }
 ];
-window.TOTAL = 269.97;
+window.TOTAL = 380.32;

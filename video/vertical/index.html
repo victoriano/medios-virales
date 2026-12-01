@@ -29,7 +29,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .foot{font:500 28px/1.4 var(--f-mono);color:var(--muted)}
 .mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0% 40%;padding:0 6px;margin:0 -6px}
 /* subtítulos: por encima del tercio inferior, que tapan los botones de TikTok y Reels */
-.cap{position:absolute;left:64px;right:64px;top:1250px;min-height:300px;z-index:4}
+.cap{position:absolute;left:64px;right:64px;top:1268px;min-height:300px;z-index:4}
 .cap p{position:absolute;left:0;right:0;font:700 58px/1.2 var(--f-sans);letter-spacing:-.01em;opacity:0}
 .cap b{background:var(--hl);padding:0 8px;margin:0 -4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* tuit */
@@ -44,11 +44,33 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .rt small{font:600 30px/1 var(--f-mono);color:var(--muted);margin-left:8px}
 .win{position:absolute;right:-18px;top:-34px;background:var(--hl);border:3px solid var(--ink);border-radius:6px;font:800 44px/1 var(--f-sans);padding:14px 22px;transform:rotate(4deg);box-shadow:5px 5px 0 var(--ink)}
 /* escalera */
-.lad{display:flex;flex-direction:column;gap:10px}
-.rung{display:flex;align-items:center;gap:22px;border:3px solid var(--ink);border-radius:8px;background:var(--panel);box-shadow:6px 6px 0 var(--ink);padding:9px 22px}
-.rung .n{width:58px;height:58px;border-radius:50%;color:#fff;font:700 32px/52px var(--f-mono);text-align:center;flex:none;border:3px solid var(--ink)}
-.rung .t{font:800 42px/1.05 var(--f-display)} .rung .s{font:500 28px/1.15 var(--f-serif);color:var(--lede);margin-top:2px}
+.lad{display:flex;flex-direction:column;gap:8px}
+.rung{display:flex;align-items:center;gap:22px;border:3px solid var(--ink);border-radius:8px;background:var(--panel);box-shadow:5px 5px 0 var(--ink);padding:7px 20px}
+.rung .n{width:48px;height:48px;border-radius:50%;color:#fff;font:700 27px/42px var(--f-mono);text-align:center;flex:none;border:3px solid var(--ink)}
+.rung > div:last-child{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.rung .t{font:800 38px/1.05 var(--f-display)} .rung .s{font:500 26px/1.15 var(--f-serif);color:var(--lede)}
 .lado{display:flex;justify-content:space-between;font:700 28px/1 var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+/* tarjetas de ejemplo: un tuit real, con su medio, fecha, retuits y etiqueta */
+.ejs{position:relative;min-height:300px}
+.ej{position:absolute;left:0;right:0;top:0;background:var(--panel);border:3px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);padding:22px 26px;display:flex;flex-direction:column;gap:12px;opacity:0}
+.ej .who img{width:56px;height:56px} .ej .who b{font-size:30px} .ej .who span{font-size:24px}
+.ej .txt{font:500 34px/1.25 var(--f-serif)}
+.ej .pie{display:flex;justify-content:space-between;align-items:center;font:600 26px/1 var(--f-mono)}
+.ej .et{font:700 24px/1 var(--f-mono);padding:8px 14px;border:3px solid var(--ink);border-radius:6px;color:#fff}
+.lista{display:flex;flex-direction:column;gap:16px}
+.lista .ej{position:relative;opacity:1;padding:16px 22px;gap:8px}
+.lista .ej .txt{font-size:30px}
+/* en la misma vara, tabla y ejemplos comparten pantalla: todo más compacto */
+#s7{gap:18px}
+#s7 .mirror > div{padding:12px 20px}
+#s7 .mirror .hd{padding:14px 10px;gap:6px}
+#s7 .mirror .hd img{width:70px;height:70px}
+#s7 .mirror .num{font-size:54px}
+#ejs7{min-height:240px}
+#ejs7 .ej{padding:16px 22px;gap:8px}
+#ejs7 .ej .txt{font-size:30px}
+/* nada se encoge para caber: cada escena está medida para su hueco */
+.sc > *{flex:none}
 /* barras */
 .bars{display:flex;align-items:flex-end;gap:34px;height:600px;border-bottom:4px solid var(--ink);padding:0 10px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
@@ -120,21 +142,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
   <h1 class="h1">Ahora, <span class="mark" id="m2">cómo</span>.</h1>
 </div>
 
-<!-- S3 escalera -->
-<div class="sc" id="s3">
+<!-- S3 escalera: cada peldaño se enciende con su ejemplo real debajo -->
+<div class="sc" id="s3" style="gap:20px">
   <p class="kick">La escalera de la crítica</p>
   <p class="lede" id="s3lede">Miles de críticas políticas de los medios en X, ordenadas según <b>qué le reprochan</b> al partido.</p>
   <div class="lado" id="ladoA"><span>↑ habla de cómo gobernaría</span></div>
   <div class="lad" id="lad">
-    <div class="rung"><div class="n" style="background:var(--r1)">1</div><div><div class="t">Ideas y propuestas</div><div class="s">qué haría con el país</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r2)">2</div><div><div class="t">Gestión</div><div class="s">cómo lo hizo: trenes, hospitales</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r3)">3</div><div><div class="t">Reglas del juego</div><div class="s">Parlamento, jueces, prensa</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r4)">4</div><div><div class="t">Corrupción</div><div class="s">comisiones, malversación</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r5)">5</div><div><div class="t">Pactos y alianzas</div><div class="s">con quién se junta</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r6)">6</div><div><div class="t">Partido y elecciones</div><div class="s">peleas internas, encuestas</div></div></div>
-    <div class="rung"><div class="n" style="background:var(--r7)">7</div><div><div class="t">Ataques personales</div><div class="s">la persona, no sus actos</div></div></div>
+    <div class="rung"><div class="n" style="background:var(--r1)">1</div><div><span class="t">Ideas y propuestas</span><span class="s">qué haría con el país</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r2)">2</div><div><span class="t">Gestión</span><span class="s">cómo lo hizo</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r3)">3</div><div><span class="t">Reglas del juego</span><span class="s">Parlamento, jueces, prensa</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r4)">4</div><div><span class="t">Corrupción</span><span class="s">delitos, comisiones</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r5)">5</div><div><span class="t">Pactos y alianzas</span><span class="s">con quién se junta</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r6)">6</div><div><span class="t">Partido y elecciones</span><span class="s">peleas, encuestas</span></div></div>
+    <div class="rung"><div class="n" style="background:var(--r7)">7</div><div><span class="t">Ataques personales</span><span class="s">la persona, no sus actos</span></div></div>
   </div>
   <div class="lado" id="ladoB"><span>↓ no habla de gobernar</span></div>
+  <div class="ejs" id="ejs3"></div>
 </div>
 
 <!-- S4 cuanto más viral -->
@@ -184,6 +207,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
     <div class="lab">Aportan cifras o hechos*</div><div class="num c1 bad">39%</div><div class="num c2">54%</div>
   </div>
   <p class="foot">* dentro de sus críticas a ideas y gestión (41 y 49 tuits). Misma ventana para los dos.</p>
+  <div class="ejs" id="ejs7"></div>
 </div>
 
 <!-- S8 peldaño vacío -->
@@ -199,7 +223,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
     <div class="ir"><span>Mañaneros 360</span><div class="tr"><i data-w="7"></i></div><span class="p">7%</span></div>
     <div class="escala"><span></span><div><span>0 %</span><span>25 %</span><span>50 %</span></div><span></span></div>
   </div>
-  <p class="foot">Todos sus tuits políticos con 100 RT o más, sep 2025–sep 2026.</p>
+  <p class="foot" id="s8foot">Todos sus tuits políticos con 100 RT o más, sep 2025–sep 2026.</p>
+  <div class="lista" id="ejs8" style="position:absolute;left:64px;right:64px;top:330px;opacity:0"></div>
 </div>
 
 <!-- S9 cierre -->
@@ -226,8 +251,14 @@ const SUBS = [
  "Ganó el escándalo. <b>Casi el doble</b> de retuits:|6.700, frente a 3.600.",
  "En el primer capítulo vimos <b>a quién</b> critica cada medio.|En este queremos ver otra cosa… <b>cómo</b> lo critica.",
  "Hemos clasificado miles de críticas políticas que los medios publican en X,|según <b>qué le reprochan</b> al partido.",
- "Y las hemos ordenado en una <b>escalera</b> de siete peldaños.|Arriba, las críticas a sus <b>ideas</b>: qué haría con el país.|Después, a su <b>gestión</b>: cómo le fue con los trenes, o con los hospitales.",
- "En medio, las reglas del juego, la corrupción y los pactos.|Y abajo, las peleas de partido y los <b>ataques personales</b>,|que hablan de la persona y no de lo que hace.",
+ "Y las hemos ordenado en una <b>escalera</b> de siete peldaños,|de lo que más habla de gobernar a lo que menos. Vamos uno a uno.",
+ "Arriba, las críticas a sus <b>ideas</b>: qué haría con el país.|Por ejemplo, Borrell en El Español sobre la ley de nietos.",
+ "Segundo, la <b>gestión</b>: cómo lo hizo.|El Plural: Mazón tendría a 90.000 mujeres pendientes del cribado de cáncer de mama.",
+ "Tercero, las <b>reglas del juego</b>: el Parlamento, los jueces, la prensa.|Como el juez que abronca a Bolaños en okdiario: «Intentan dominarnos».",
+ "Cuarto, la <b>corrupción</b>. La SER informa de que Vox ha desviado|casi 13 millones a la fundación que preside Abascal.",
+ "Quinto, los <b>pactos</b>: con quién se junta cada uno.|Maíllo a Moreno Bonilla en elDiario.es: «Usted es Vox sonriente, pero Vox».",
+ "Sexto, el <b>partido y las elecciones</b>: peleas internas y encuestas.|Como Page pidiendo a Sánchez elecciones ya, en El Español.",
+ "Y abajo del todo, los <b>ataques personales</b>, que hablan de la persona y no de lo que hace.|Óscar Puente sobre Ayuso: «He visto poca gente menos preparada».",
  "Ojo: la escalera <b>no dice qué críticas son justas</b>.|Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
  "Ahora, la corrupción. Comparamos <b>1.000 críticas virales</b>|con otras 1.000 que no, del mismo medio y sobre el mismo partido.",
  "En los tuits con menos de 100 retuits,|<b>una de cada cinco</b> críticas es de corrupción.",
@@ -240,16 +271,45 @@ const SUBS = [
  "Pero falta una tercera: medios que <b>debatan las ideas</b> de cada partido,|con datos y alternativas. Ahí no encontramos a casi nadie.",
  "Las malas prácticas también se miden, y <b>con la misma vara</b> a los dos lados.|Comparemos dos programas de tele, en los mismos meses.",
  "Malas Lenguas, en la tele pública, va contra un solo bloque en el <b>77 %</b> de sus críticas.|Y es el que más <b>ataca a personas</b>: un 14 %.",
+ "Por ejemplo, el juez Castro: Ayuso «nació ya <b>pasada de rosca</b>».|Aunque también trae casos con <b>datos</b>: la mujer que murió en Sevilla tras ir 12 veces a urgencias.",
  "Horizonte, en Cuatro, va contra un solo bloque en el <b>93 %</b>,|y <b>descalifica sin argumentar</b> el doble.|Eso sí: cuando argumenta, trae más datos.",
+ "Descalificar sin argumentar: «nosotros estábamos por la ideología, y otros <b>por la pasta</b>», sin más.|Aportar <b>datos</b>: el ADIF reconoce un carril de la vía sin certificado.",
  "Y la última pregunta.|¿Cuánto dedican los medios más virales a <b>criticar ideas</b>?",
  "Ninguno pasa del <b>12 %</b>.|El peldaño de arriba de la escalera… está <b>casi vacío</b>.",
+ "Y cuando lo hacen, suena así. El Plural: el plan fiscal de Feijóo, <b>estafa a la clase media</b>.|Vozpópuli: Vox votó en contra de proteger a los agricultores frente a Mercosur.|Mañaneros: el PP votará contra <b>revalorizar las pensiones</b>.",
  "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo.|Y la escalera la subimos o la bajamos nosotros… <b>con cada retuit</b>.",
  "¿Y tú, cuál de los dos tuits del principio <b>habrías compartido</b>?|Míralo todo en <b>medios.victoriano.me</b>",
 ];
+// tuits reales de ejemplo (texto literal del medio, recortado de enlaces y emojis)
+const EJ = {
+ r1: ["elespanolcom","EL ESPAÑOL","16 sep 2026",1601,"Borrell descoloca a Fortes con la ‘ley de nietos’: «¿Por qué va a tener derecho a voto quien no ha pisado nunca España?»","1 · Ideas","var(--r1)"],
+ r2: ["el_plural","El Plural","15 oct 2025",1722,"El Gobierno de Mazón tendría a 90.217 mujeres pendientes del cribado de cáncer de mama","2 · Gestión","var(--r2)"],
+ r3: ["okdiario","okdiario.com","6 nov 2025",3432,"Se hace viral el vídeo de un juez abroncando a Bolaños y defendiendo su imparcialidad: «Intentan dominarnos».","3 · Reglas del juego","var(--r3)"],
+ r4: ["la_ser","Cadena SER","24 jun 2026",9583,"ÚLTIMA HORA | Vox ha desviado casi 13 millones de euros a la fundación que preside Abascal en los últimos 6 años","4 · Corrupción","var(--r4)"],
+ r5: ["eldiarioes","elDiario.es","4 may 2026",722,"Antonio Maíllo: «Moreno Bonilla fue el primero que pactó con Abascal. Usted es Vox sonriente, pero Vox»","5 · Pactos","var(--r5)"],
+ r6: ["elespanolcom","EL ESPAÑOL","26 may 2026",335,"Page pide a Sánchez elecciones ya: «Este es el momento de mayor riesgo para el PSOE en toda la democracia»","6 · Partido y elecciones","var(--r6)"],
+ r7: ["mananerostve","Mañaneros 360","14 sep 2026",989,"Óscar Puente: «Ayuso es un fenómeno digno de estudio. He visto poca gente menos preparada para estar en política que esta mujer»","7 · Ataque personal","var(--r7)"],
+ ml1: ["malaslenguas_tv","Malas Lenguas","13 nov 2025",1087,"El juez Castro: «La señora Ayuso nació ya pasada de rosca».","Ataque personal","var(--r7)"],
+ ml2: ["malaslenguas_tv","Malas Lenguas","10 abr 2026",2485,"Muere en Sevilla la mujer de 44 años que denunció a la sanidad andaluza por un error de diagnóstico de un tumor en la pierna: acudió 12 veces a urgencias.","Con datos","var(--r1)"],
+ h1: ["horizontecuatro","Horizonte","19 feb 2026",229,"Soraya Rodríguez, exportavoz del PSOE en el Congreso: «Nosotros estábamos por la ideología y otros estaban por la pasta»","Descalifica sin argumentar","var(--r6)"],
+ h2: ["horizontecuatro","Horizonte","23 mar 2026",192,"ADIF reconoce un carril de la vía sin certificado","Con datos","var(--r1)"],
+ i1: ["el_plural","El Plural","24 abr 2026",129,"La gran mentira del «infierno fiscal»: por qué el plan de Feijóo es una estafa a la clase media y un regalo para las élites","Ideas","var(--r1)"],
+ i2: ["voz_populi","Vozpópuli","10 feb 2026",757,"El Parlamento Europeo aprueba proteger a los agricultores locales frente a Mercosur con el voto en contra de Vox","Ideas","var(--r1)"],
+ i3: ["mananerostve","Mañaneros 360","26 ene 2026",139,"El PP votará contra revalorizar las pensiones: los de Feijóo votarán contra el decreto ómnibus que incluye la revalorización de 2026","Ideas","var(--r1)"],
+};
+function tarjeta(k){const [logo,nom,fecha,rt,txt,et,col]=EJ[k];
+  return `<div class="ej" id="ej-${k}"><div class="who"><img src="../logos/${logo}.webp"><div><b>${nom}</b><span>${fecha}</span></div></div><p class="txt">${txt}</p><div class="pie"><span class="et" style="background:${col}">${et}</span><span>${rt.toLocaleString('es-ES')} RT</span></div></div>`;}
+document.querySelector("#ejs3").innerHTML = ["r1","r2","r3","r4","r5","r6","r7"].map(tarjeta).join("");
+document.querySelector("#ejs7").innerHTML = ["ml1","ml2","h1","h2"].map(tarjeta).join("");
+document.querySelector("#ejs8").innerHTML = ["i1","i2","i3"].map(tarjeta).join("");
+
 const tl = gsap.timeline({paused:true});
 const q = s => document.querySelector(s), qa = s => Array.from(document.querySelectorAll(s));
 function fmt(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
 function count(el,to,t,d,suf=""){const o={v:0};tl.to(o,{v:to,duration:d||1.2,ease:"power2.out",onUpdate:()=>{el.textContent=fmt(o.v)+suf}},t);}
+// una tarjeta de ejemplo entra en «a» y sale en «b» (si se da)
+function ejemplo(k,a,b){tl.fromTo("#ej-"+k,{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:"power3.out",immediateRender:false},a);
+  if(b!=null) tl.to("#ej-"+k,{opacity:0,y:-20,duration:.3},b-.3);}
 
 tl.from("#mast",{y:-110,duration:.6,ease:"power3.out"},0);
 tl.to("#prog",{scaleX:1,duration:TOTAL,ease:"none"},0);
@@ -277,7 +337,7 @@ VO.forEach((v, i) => {
   });
 });
 
-// S1 gancho
+// S1 gancho (frases 0 a 3)
 tl.from("#tA",{x:-200,opacity:0,duration:.6,ease:"expo.out"},L(0,.3));
 tl.from("#tB",{x:200,opacity:0,duration:.6,ease:"expo.out"},L(0,1.0));
 tl.from("#gA",{scale:1.8,opacity:0,duration:.4,ease:"back.out(2)"},F(1,.25));
@@ -286,54 +346,64 @@ tl.to("#tA",{opacity:.35,duration:.4},L(2,.2)); tl.to("#tA",{opacity:1,duration:
 tl.from("#gB",{scale:1.8,opacity:0,duration:.4,ease:"back.out(2)"},F(2,.25));
 count(q("#rA"),3625,F(3,.45),1.4); count(q("#rB"),6732,F(3,.45),2.0);
 tl.from("#win",{scale:0,rotation:-30,opacity:0,duration:.5,ease:"back.out(2.5)"},F(3,.3));
-// S2
+// S2 (frase 4)
 tl.from("#s2 .h1",{y:60,opacity:0,duration:.6,stagger:F(4,.5)-L(4,.2),ease:"expo.out"},L(4,.2));
 tl.to("#m2",{backgroundSize:"100% 40%",duration:.6,ease:"power2.inOut"},F(4,.85));
-// S3 escalera
+// S3 escalera (frases 5 a 14): la escalera entra entera y apagada, y cada peldaño se
+// enciende con su tuit de ejemplo mientras la voz lo nombra
 const rungs = qa("#s3 .rung");
 tl.from("#s3lede",{opacity:0,y:30,duration:.5},L(5,.3));
-tl.to("#s3lede",{height:0,opacity:0,marginTop:-30,duration:.5},L(6,0));
-tl.from("#ladoA",{opacity:0,duration:.4},F(6,.25));
-rungs.forEach((r, i) => {
-  const t = i < 2 ? F(6, [.25,.6][i]) : i < 5 ? F(7, [.05,.2,.35][i-2]) : F(7, [.5,.7][i-5]);
-  tl.from(r, {x:i%2?160:-160, opacity:0, duration:.45, ease:"power3.out"}, t);
+tl.to("#s3lede",{height:0,opacity:0,marginTop:-20,duration:.5},L(6,0));
+tl.from(rungs,{x:-120,opacity:0,duration:.4,stagger:.12,ease:"power3.out"},L(6,.4));
+tl.to(rungs,{opacity:.35,duration:.4},L(7,-.3));
+rungs.forEach((r, k) => {
+  const a = L(7 + k, 0), b = k < 6 ? L(8 + k, -.3) : L(14, -.3);
+  tl.to(r,{opacity:1,scale:1.03,duration:.3},a);
+  if (k < 6) tl.to(r,{opacity:.55,scale:1,duration:.3},b);
+  ejemplo("r" + (k + 1), a + .6, b + .3);
 });
-tl.from("#ladoB",{opacity:0,duration:.4},F(7,.75));
-tl.to(rungs.slice(0,2),{boxShadow:"6px 6px 0 #14937a",borderColor:"#14937a",duration:.4},F(8,.45));
-tl.to(rungs.slice(2),{opacity:.55,duration:.4},F(8,.75));
-// S4 barras: la primera con «una de cada cinco», la última con «la mitad»
+tl.to(rungs,{opacity:1,scale:1,duration:.4},L(14,-.2));
+tl.from("#ladoA, #ladoB",{opacity:0,duration:.4},L(14,.2));
+tl.to(rungs.slice(0,2),{boxShadow:"5px 5px 0 #14937a",borderColor:"#14937a",duration:.4},F(14,.45));
+tl.to(rungs.slice(2),{opacity:.55,duration:.4},F(14,.7));
+// S4 barras (frases 15 a 17): la primera con «una de cada cinco», la última con «la mitad»
 qa("#s4 .bar").forEach((b, i) => { const bb = b.querySelector(".b"), v = b.querySelector(".v");
-  const t = [F(10,.6), F(11,.15), F(11,.35), F(11,.75)][i];
+  const t = [F(16,.6), F(17,.15), F(17,.35), F(17,.75)][i];
   tl.to(bb,{height:(+bb.dataset.h*10)+"px",duration:.9,ease:"power3.out"},t);
   count(v, +v.dataset.to, t, .9, "%"); });
-tl.from("#s4 .bars, #s4 .blab",{opacity:0,duration:.4},L(9,.5));
-// S5 giro
-tl.from("#s5 .circ",{scale:.4,opacity:0,duration:.6,stagger:F(13,.7)-F(13,.3),ease:"back.out(1.7)"},F(13,.3));
-qa("#s5 [data-to]").forEach((el,i)=>count(el,+el.dataset.to,[F(13,.35),F(13,.75)][i],1.1));
-tl.from("#s5 .arr",{x:-40,opacity:0,duration:.4},F(13,.7));
-tl.from("#conclu",{opacity:0,y:30,duration:.5},L(14,.2));
-tl.to("#m5",{backgroundSize:"100% 40%",duration:.6},F(14,.75));
-// S6 funciones
-tl.from("#f1",{y:80,opacity:0,duration:.5,ease:"power3.out"},F(15,.3));
-tl.from("#f2",{y:80,opacity:0,duration:.5,ease:"power3.out"},L(16,.2));
-tl.from("#f3",{y:80,opacity:0,duration:.5,ease:"power3.out"},L(17,.3));
-tl.fromTo("#f3q",{scale:1},{scale:1.25,yoyo:true,repeat:3,duration:.35},F(17,.75));
-// S7 misma vara: primero la tabla, luego cada programa con sus cifras malas
-tl.from("#mir > div:not(.c1):not(.c2)",{opacity:0,y:20,duration:.3,stagger:.1},L(18,.3));
-tl.from("#mir .c1",{opacity:0,y:20,duration:.3,stagger:.1},L(19,0));
-tl.from("#mir .c2",{opacity:0,y:20,duration:.3,stagger:.1},L(20,0));
-tl.from("#mir .c1.bad",{backgroundColor:"rgba(0,0,0,0)",duration:.5,stagger:.3},F(19,.5));
-tl.from("#mir .c2.bad",{backgroundColor:"rgba(0,0,0,0)",duration:.5,stagger:.3},F(20,.4));
-// S8 peldaño vacío
-qa("#s8 .ir").forEach((el,i)=>tl.from(el,{opacity:0,x:-60,duration:.4},F(21,.5)+i*.2));
-tl.from("#s8 .escala",{opacity:0,duration:.4},F(21,.5)+1.3);
-qa("#s8 .tr i").forEach((el,i)=>tl.to(el,{width:(+el.dataset.w*2)+"%",duration:.8,ease:"power3.out"},L(22,.3)+i*.2));
-// S9 cierre
-tl.from("#s9 .h1",{y:60,opacity:0,duration:.7,ease:"expo.out"},L(23,.2));
-tl.to("#m9",{backgroundSize:"100% 40%",duration:.7,ease:"power2.inOut"},F(23,.85));
-tl.from("#preg",{opacity:0,x:-40,duration:.5},L(24,0));
-tl.from("#url",{scale:.6,opacity:0,duration:.5,ease:"back.out(2)"},F(24,.55));
-tl.from("#s9foot",{opacity:0,duration:.4},F(24,.7));
+tl.from("#s4 .bars, #s4 .blab",{opacity:0,duration:.4},L(15,.5));
+// S5 giro (frases 18 a 20)
+tl.from("#s5 .circ",{scale:.4,opacity:0,duration:.6,stagger:F(19,.7)-F(19,.3),ease:"back.out(1.7)"},F(19,.3));
+qa("#s5 [data-to]").forEach((el,i)=>count(el,+el.dataset.to,[F(19,.35),F(19,.75)][i],1.1));
+tl.from("#s5 .arr",{x:-40,opacity:0,duration:.4},F(19,.7));
+tl.from("#conclu",{opacity:0,y:30,duration:.5},L(20,.2));
+tl.to("#m5",{backgroundSize:"100% 40%",duration:.6},F(20,.75));
+// S6 funciones (frases 21 a 23)
+tl.from("#f1",{y:80,opacity:0,duration:.5,ease:"power3.out"},F(21,.3));
+tl.from("#f2",{y:80,opacity:0,duration:.5,ease:"power3.out"},L(22,.2));
+tl.from("#f3",{y:80,opacity:0,duration:.5,ease:"power3.out"},L(23,.3));
+tl.fromTo("#f3q",{scale:1},{scale:1.25,yoyo:true,repeat:3,duration:.35},F(23,.75));
+// S7 misma vara (frases 24 a 28): tabla, cifras de cada programa y sus ejemplos
+tl.from("#mir > div:not(.c1):not(.c2)",{opacity:0,y:20,duration:.3,stagger:.1},L(24,.3));
+tl.from("#mir .c1",{opacity:0,y:20,duration:.3,stagger:.1},L(25,0));
+tl.from("#mir .c1.bad",{backgroundColor:"rgba(0,0,0,0)",duration:.5,stagger:.3},F(25,.5));
+ejemplo("ml1", L(26,.2), F(26,.5)); ejemplo("ml2", F(26,.5), L(27,0));
+tl.from("#mir .c2",{opacity:0,y:20,duration:.3,stagger:.1},L(27,0));
+tl.from("#mir .c2.bad",{backgroundColor:"rgba(0,0,0,0)",duration:.5,stagger:.3},F(27,.4));
+ejemplo("h1", L(28,.2), F(28,.62)); ejemplo("h2", F(28,.62));
+// S8 peldaño vacío (frases 29 a 31): barras y, después, tres críticas de ideas reales
+qa("#s8 .ir").forEach((el,i)=>tl.from(el,{opacity:0,x:-60,duration:.4},F(29,.5)+i*.2));
+tl.from("#s8 .escala",{opacity:0,duration:.4},F(29,.5)+1.3);
+qa("#s8 .tr i").forEach((el,i)=>tl.to(el,{width:(+el.dataset.w*2)+"%",duration:.8,ease:"power3.out"},L(30,.3)+i*.2));
+tl.to("#s8 .ib, #s8foot",{opacity:0,duration:.4},L(31,-.2));
+tl.set("#ejs8",{opacity:1},L(31,0));
+qa("#ejs8 .ej").forEach((el,i)=>tl.from(el,{opacity:0,y:40,duration:.45,ease:"power3.out"},F(31,[.12,.42,.72][i])));
+// S9 cierre (frases 32 y 33)
+tl.from("#s9 .h1",{y:60,opacity:0,duration:.7,ease:"expo.out"},L(32,.2));
+tl.to("#m9",{backgroundSize:"100% 40%",duration:.7,ease:"power2.inOut"},F(32,.85));
+tl.from("#preg",{opacity:0,x:-40,duration:.5},L(33,0));
+tl.from("#url",{scale:.6,opacity:0,duration:.5,ease:"back.out(2)"},F(33,.55));
+tl.from("#s9foot",{opacity:0,duration:.4},F(33,.7));
 window.TL = tl; window.TOTAL = TOTAL;
 </script>
 </body>

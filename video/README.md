@@ -65,13 +65,14 @@ y en la rama original de `victorianoAI`.
 
 ## Vídeo 2 vertical: «Cómo critican los medios» (`vertical/`)
 
-Vídeo vertical (1080×1920, ~4,5 min) sobre la escalera de la crítica: gancho con dos tuits de
-okdiario, la escalera de siete peldaños, el peso de la corrupción según la viralidad, los datos en
-las críticas, las funciones de los medios, Malas Lenguas frente a Horizonte y el peldaño de ideas.
+Vídeo vertical (1080×1920, ~6,3 min) sobre la escalera de la crítica: gancho con dos tuits de
+okdiario, la escalera de siete peldaños con un tuit real de ejemplo en cada uno, el peso de la corrupción según la viralidad, los datos en
+las críticas, las funciones de los medios, Malas Lenguas frente a Horizonte (con ejemplos de cada uno) y el peldaño de ideas (con tres
+críticas de ideas reales).
 Es HTML + GSAP, sincronizado con la locución.
 
-1. Guion en `guiones/vertical-v2.txt`, una frase por línea con etiquetas de tono de ElevenLabs v3.
-2. Locución en `voces/tomas-aguirre-vertical/vo01.mp3 … vo25.mp3`: voz de catálogo «Tomás Aguirre»
+1. Guion en `guiones/vertical-v3.txt` (34 frases; `vertical-v2.txt` es la versión anterior, sin ejemplos), una frase por línea con etiquetas de tono de ElevenLabs v3.
+2. Locución en `voces/tomas-aguirre-vertical/vo01.mp3 … vo34.mp3`: voz de catálogo «Tomás Aguirre»
    (ElevenLabs `eleven_v3`, vía Magnific), estabilidad 0,4, velocidad 1,15, bordes de silencio recortados.
 3. Tiempos y pista de voz:
    ```bash
@@ -84,7 +85,9 @@ Es HTML + GSAP, sincronizado con la locución.
    node render.js como-critican.mp4 30
    ```
 
-Los subtítulos están en `SUBS` dentro de `index.html`, con las cifras en número; los trozos se
+Los tuits de ejemplo están en `EJ` dentro de `index.html`, con su texto literal, fecha y retuits;
+salen de las muestras clasificadas de `experiments/temas` (rama `claude/temas-critica-45ky4g`).
+Los subtítulos están en `SUBS`, con las cifras en número; los trozos se
 separan con `|` y cada uno dura lo que le toca por número de letras. La línea de tiempo no admite
 saltos grandes de golpe (el navegador se cuelga): para revisar un momento concreto, avanza poco a poco.
 Las cifras son provisionales: clasificación automática sin revisión humana.
