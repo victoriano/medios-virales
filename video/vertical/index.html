@@ -48,7 +48,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .rung{display:flex;align-items:center;gap:22px;border:3px solid var(--ink);border-radius:8px;background:var(--panel);box-shadow:5px 5px 0 var(--ink);padding:7px 20px}
 .rung .n{width:48px;height:48px;border-radius:50%;color:#fff;font:700 27px/42px var(--f-mono);text-align:center;flex:none;border:3px solid var(--ink)}
 .rung > div:last-child{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.rung .t{font:800 38px/1.05 var(--f-display)} .rung .s{font:500 26px/1.15 var(--f-serif);color:var(--lede)}
+.rung .t{font:800 34px/1.05 var(--f-display)} .rung .s{font:500 24px/1.15 var(--f-serif);color:var(--lede)}
+#s3 .rung{padding:4px 18px} #s3 .lad{gap:6px}
 .lado{display:flex;justify-content:space-between;font:700 28px/1 var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 /* tarjetas de ejemplo: un tuit real, con su medio, fecha, retuits y etiqueta */
 .ejs{position:relative;min-height:300px}
@@ -69,6 +70,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #ejs7{min-height:240px}
 #ejs7 .ej{padding:16px 22px;gap:8px}
 #ejs7 .ej .txt{font-size:30px}
+/* escalera: dos ejemplos por peldaño, uno debajo del otro */
+#ejs3{min-height:450px;margin-top:-44px}
+#ejs3 .ej{padding:12px 20px;gap:6px;box-shadow:6px 6px 0 var(--ink)}
+#ejs3 .ej.b{top:222px}
+#ejs3 .ej .who img,#ejs8 .ej .who img{width:44px;height:44px}
+#ejs3 .ej .who b,#ejs8 .ej .who b{font-size:26px} #ejs3 .ej .who span,#ejs8 .ej .who span{font-size:21px}
+#ejs3 .ej .txt,#ejs8 .ej .txt{font-size:27px;line-height:1.22}
+#ejs3 .ej .et,#ejs8 .ej .et{font-size:21px;padding:6px 10px}
+#ejs3 .ej .pie,#ejs8 .ej .pie{font-size:22px}
+#ejs8{gap:12px} #ejs8 .ej{padding:12px 20px;gap:6px}
 /* nada se encoge para caber: cada escena está medida para su hueco */
 .sc > *{flex:none}
 /* barras */
@@ -229,7 +240,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
     <div class="escala"><span></span><div><span style="left:0">0 %</span><span style="left:24%;transform:translateX(-50%)">┆ media 12 %</span><span style="right:0">50 %</span></div><span></span></div>
   </div>
   <p class="foot" id="s8foot">Los cuatro primeros, los dos de la media y los dos últimos de los 25 medios con al menos 100 críticas virales (100 RT o más), sep 2025–sep 2026.</p>
-  <div class="lista" id="ejs8" style="position:absolute;left:64px;right:64px;top:330px;opacity:0"></div>
+  <div class="lista" id="ejs8" style="position:absolute;left:64px;right:64px;top:150px;opacity:0"></div>
 </div>
 
 <!-- S9 cierre -->
@@ -257,13 +268,13 @@ const SUBS = [
  "En el primer capítulo vimos <b>a quién</b> critica cada medio.|En este queremos ver otra cosa… <b>cómo</b> lo critica.",
  "Hemos clasificado miles de críticas políticas que los medios publican en X,|según <b>qué le reprochan</b> al partido.",
  "Y las hemos ordenado en una <b>escalera</b> de siete peldaños,|de lo que más habla de gobernar a lo que menos. Vamos uno a uno.",
- "Arriba, las críticas a sus <b>ideas</b>: qué haría con el país, y si funcionaría.|Por ejemplo, El Plural, con datos del <b>Banco de España</b>:|los inmigrantes aportaron la mitad del crecimiento del PIB entre 2022 y 2024. Frente al discurso de Vox.",
- "Segundo, la <b>gestión</b>: cómo lo hizo.|El Plural: Mazón tendría a 90.000 mujeres pendientes del cribado de cáncer de mama.",
- "Tercero, las <b>reglas del juego</b>: el Parlamento, los jueces, la prensa.|Como el juez que abronca a Bolaños en okdiario: «Intentan dominarnos».",
- "Cuarto, la <b>corrupción</b>. La SER informa de que Vox ha desviado|casi 13 millones a la fundación que preside Abascal.",
- "Quinto, los <b>pactos</b>: con quién se junta cada uno.|Maíllo a Moreno Bonilla en elDiario.es: «Usted es Vox sonriente, pero Vox».",
- "Sexto, el <b>partido y las elecciones</b>: peleas internas y encuestas.|Como Page pidiendo a Sánchez elecciones ya, en El Español.",
- "Y abajo del todo, los <b>ataques personales</b>, que hablan de la persona y no de lo que hace.|Óscar Puente sobre Ayuso: «He visto poca gente menos preparada».",
+ "Arriba, las críticas a sus <b>ideas</b>: qué haría con el país, y si funcionaría.|<b>Contra Vox</b>, El Plural cita al Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB.|<b>Contra el Gobierno</b>, okdiario critica que Sanidad no financie un fármaco contra el alzhéimer de 45.000 € al año.",
+ "Segundo, la <b>gestión</b>: cómo lo hizo.|<b>Contra el PP</b>, El Plural: Mazón tendría a 90.000 mujeres pendientes del cribado de cáncer de mama.|<b>Contra el Gobierno</b>, El Mundo: según la OCDE, los impuestos sobre el trabajo suben más que los salarios.",
+ "Tercero, las <b>reglas del juego</b>: el Parlamento, los jueces, la prensa.|<b>Contra el Gobierno</b>, un juez abronca a Bolaños en okdiario: «Intentan dominarnos».|<b>Contra el PP</b>, Sánchez en Hoy por Hoy: lo del fiscal general es «una operación».",
+ "Cuarto, la <b>corrupción</b>.|<b>Contra Vox</b>, la SER: desvió casi 13 millones a la fundación que preside Abascal.|<b>Contra el PSOE</b>, Vozpópuli: Zapatero, entre los investigados en Nueva York por colaborar con el régimen de Maduro.",
+ "Quinto, los <b>pactos</b>: con quién se junta cada uno.|<b>Contra el PP</b>, Maíllo en elDiario.es: «Usted es Vox sonriente, pero Vox».|<b>Contra el PSOE</b>, El Español: Sánchez y Cerdán, reunidos en secreto con Otegi para pactar la moción de censura.",
+ "Sexto, el <b>partido y las elecciones</b>: peleas internas y encuestas.|<b>Contra el PSOE</b>, Page pide a Sánchez elecciones ya, en El Español.|<b>Contra Vox</b>, en Antena 3: un dirigente deja el partido denunciando prácticas «cuasi mafiosas».",
+ "Y abajo del todo, los <b>ataques personales</b>: la persona, no lo que hace.|<b>Contra Ayuso</b>, Óscar Puente en Mañaneros: «He visto poca gente menos preparada».|<b>Contra Sánchez</b>, Libertad Digital: matricula a su hija en una universidad privada de las que llama «chiringuitos».",
  "Ojo: la escalera <b>no dice qué críticas son justas</b>.|Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
  "Ahora, la corrupción. Comparamos <b>1.000 tuits políticos virales</b>|con otros 1.000 que no, del mismo medio y sobre el mismo partido.",
  "En los tuits con menos de 100 retuits,|<b>una de cada cinco</b> críticas es de corrupción.",
@@ -281,33 +292,46 @@ const SUBS = [
  "Descalificar sin argumentar: «nosotros estábamos por la ideología, y otros <b>por la pasta</b>», sin más.|Aportar <b>datos</b>: el ADIF reconoce un carril de la vía sin certificado.",
  "Y la última pregunta. Contando los <b>56 medios</b>,|¿cuánto dedican a <b>criticar ideas</b> en sus tuits virales?",
  "De media, <b>una de cada ocho</b> críticas.|Ni el que más, Europa Press, pasa de <b>una de cada cinco</b>.|El peldaño de arriba de la escalera… está <b>casi vacío</b>.",
- "Y cuando lo hacen, suena así. El Plural: el plan fiscal de Feijóo, <b>estafa a la clase media</b>.|Vozpópuli: Vox votó en contra de proteger a los agricultores frente a Mercosur.|Mañaneros: el PP votará contra <b>revalorizar las pensiones</b>.",
+ "Y cuando lo hacen, muchas veces es <b>sin entrar al fondo</b>.|Malas Lenguas: la política del PP en sanidad y educación, «el resto, que se joda».|El Plural llama <b>estafa</b> al plan fiscal de Feijóo.|okdiario: Vox dice que quieren dar papeles a quien lleve «5 minutos en España».|El Español despacha una norma de salud como «café amargo por ley».|<b>Titulares, no análisis.</b>",
  "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo.|Y la escalera la subimos o la bajamos nosotros… <b>con cada retuit</b>.",
  "¿Y tú, cuál de los dos tuits del principio <b>habrías compartido</b>?|Míralo todo en <b>medios.victoriano.me</b>",
 ];
 // tuits reales de ejemplo (texto literal del medio, recortado de enlaces y emojis)
 const EJ = {
- r1: ["el_plural","El Plural","23 nov 2025",445,"El Banco de España desmonta a la ultraderecha: los inmigrantes aportaron la mitad del crecimiento medio del PIB entre 2022 y 2024","1 · Ideas","var(--r1)"],
- r2: ["el_plural","El Plural","15 oct 2025",1722,"El Gobierno de Mazón tendría a 90.217 mujeres pendientes del cribado de cáncer de mama","2 · Gestión","var(--r2)"],
- r3: ["okdiario","okdiario.com","6 nov 2025",3432,"Se hace viral el vídeo de un juez abroncando a Bolaños y defendiendo su imparcialidad: «Intentan dominarnos».","3 · Reglas del juego","var(--r3)"],
- r4: ["la_ser","Cadena SER","24 jun 2026",9583,"ÚLTIMA HORA | Vox ha desviado casi 13 millones de euros a la fundación que preside Abascal en los últimos 6 años","4 · Corrupción","var(--r4)"],
- r5: ["eldiarioes","elDiario.es","4 may 2026",722,"Antonio Maíllo: «Moreno Bonilla fue el primero que pactó con Abascal. Usted es Vox sonriente, pero Vox»","5 · Pactos","var(--r5)"],
- r6: ["elespanolcom","EL ESPAÑOL","26 may 2026",335,"Page pide a Sánchez elecciones ya: «Este es el momento de mayor riesgo para el PSOE en toda la democracia»","6 · Partido y elecciones","var(--r6)"],
- r7: ["mananerostve","Mañaneros 360","14 sep 2026",989,"Óscar Puente: «Ayuso es un fenómeno digno de estudio. He visto poca gente menos preparada para estar en política que esta mujer»","7 · Ataque personal","var(--r7)"],
+ r1a: ["el_plural","El Plural","23 nov 2025",445,"El Banco de España desmonta a la ultraderecha: los inmigrantes aportaron la mitad del crecimiento medio del PIB entre 2022 y 2024","1 · Ideas · contra Vox","var(--r1)"],
+ r1b: ["okdiario","okdiario.com","12 may 2026",2519,"Mónica García rechaza financiar el único fármaco que frena el alzhéimer y condena a los pacientes a pagar 45.000 euros al año.","1 · Ideas · contra el Gobierno","var(--r1)"],
+ r2a: ["el_plural","El Plural","15 oct 2025",1722,"El Gobierno de Mazón tendría a 90.217 mujeres pendientes del cribado de cáncer de mama","2 · Gestión · contra el PP","var(--r2)"],
+ r2b: ["elmundoes","EL MUNDO","22 abr 2026",2081,"La OCDE advierte de la pérdida de ingresos reales en España: la carga fiscal sobre el empleo crece más que los salarios","2 · Gestión · contra el Gobierno","var(--r2)"],
+ r3a: ["okdiario","okdiario.com","6 nov 2025",3432,"Se hace viral el vídeo de un juez abroncando a Bolaños y defendiendo su imparcialidad: «Intentan dominarnos».","3 · Reglas · contra el Gobierno","var(--r3)"],
+ r3b: ["hoyporhoy","Hoy por Hoy","14 oct 2025",1054,"Pedro Sánchez: «Si hasta el PP, cuando dice que “mentir no es ilegal”, está reconociendo que lo del fiscal general del Estado es una operación»","3 · Reglas · contra el PP","var(--r3)"],
+ r4a: ["la_ser","Cadena SER","24 jun 2026",9583,"ÚLTIMA HORA | Vox ha desviado casi 13 millones de euros a la fundación que preside Abascal en los últimos 6 años","4 · Corrupción · contra Vox","var(--r4)"],
+ r4b: ["voz_populi","Vozpópuli","5 ene 2026",4074,"EXCLUSIVA | Zapatero figura entre los 64 investigados en un expediente judicial de Nueva York por colaborar con el régimen de Maduro","4 · Corrupción · contra el PSOE","var(--r4)"],
+ r5a: ["eldiarioes","elDiario.es","4 may 2026",722,"Antonio Maíllo: «Moreno Bonilla fue el primero que pactó con Abascal. Usted es Vox sonriente, pero Vox»","5 · Pactos · contra el PP","var(--r5)"],
+ r5b: ["elespanolcom","EL ESPAÑOL","23 nov 2025",2564,"#EXCLUSIVA | Sánchez y Cerdán se reunieron en secreto con Otegi para pactar la moción de censura en un caserío al que les llevó Koldo","5 · Pactos · contra el PSOE","var(--r5)"],
+ r6a: ["elespanolcom","EL ESPAÑOL","26 may 2026",335,"Page pide a Sánchez elecciones ya: «Este es el momento de mayor riesgo para el PSOE en toda la democracia»","6 · Partido · contra el PSOE","var(--r6)"],
+ r6b: ["a3noticias","Antena 3 Noticias","28 mar 2026",655,"El vicepresidente del Comité de Garantías de Vox abandone el partido tras denunciar prácticas «cuasi mafiosas»","6 · Partido · contra Vox","var(--r6)"],
+ r7a: ["mananerostve","Mañaneros 360","14 sep 2026",989,"Óscar Puente: «Ayuso es un fenómeno digno de estudio. He visto poca gente menos preparada para estar en política que esta mujer»","7 · Personal · contra el PP","var(--r7)"],
+ r7b: ["libertaddigital","Libertad Digital","29 oct 2025",1478,"#EXCLUSIVA | Sánchez matricula a su hija en una universidad privada de élite de las que llama «chiringuitos»","7 · Personal · contra el PSOE","var(--r7)"],
  ml1: ["malaslenguas_tv","Malas Lenguas","13 nov 2025",1087,"El juez Castro: «La señora Ayuso nació ya pasada de rosca».","Ataque personal","var(--r7)"],
  ml2: ["malaslenguas_tv","Malas Lenguas","10 abr 2026",2485,"Muere en Sevilla la mujer de 44 años que denunció a la sanidad andaluza por un error de diagnóstico de un tumor en la pierna: acudió 12 veces a urgencias.","Con datos","var(--r1)"],
  h1: ["horizontecuatro","Horizonte","19 feb 2026",229,"Soraya Rodríguez, exportavoz del PSOE en el Congreso: «Nosotros estábamos por la ideología y otros estaban por la pasta»","Descalifica sin argumentar","var(--r6)"],
  h2: ["horizontecuatro","Horizonte","23 mar 2026",192,"ADIF reconoce un carril de la vía sin certificado","Con datos","var(--r1)"],
- i1: ["el_plural","El Plural","24 abr 2026",129,"La gran mentira del «infierno fiscal»: por qué el plan de Feijóo es una estafa a la clase media y un regalo para las élites","Ideas","var(--r1)"],
- i2: ["voz_populi","Vozpópuli","10 feb 2026",757,"El Parlamento Europeo aprueba proteger a los agricultores locales frente a Mercosur con el voto en contra de Vox","Ideas","var(--r1)"],
- i3: ["mananerostve","Mañaneros 360","26 ene 2026",139,"El PP votará contra revalorizar las pensiones: los de Feijóo votarán contra el decreto ómnibus que incluye la revalorización de 2026","Ideas","var(--r1)"],
+ i1: ["malaslenguas_tv","Malas Lenguas","23 may 2026",1923,"«El plan que están ejecutando es que la gente que tenga dinero se podrá permitir una educación y una sanidad de calidad y, el resto del mundo, que se joda», tajante Gonzalo Miró","Ideas, sin fondo · contra el PP","#7a7266"],
+ i2: ["el_plural","El Plural","24 abr 2026",129,"La gran mentira del «infierno fiscal»: por qué el plan de Feijóo es una estafa a la clase media y un regalo para las élites","Ideas, sin fondo · contra el PP","#7a7266"],
+ i3: ["okdiario","okdiario.com","27 ene 2026",646,"Vox, sobre la regularización de más de medio millón de inmigrantes: «Pretenden conceder papeles a todos aquellos que lleven 5 minutos en España». «El PSOE y Podemos reconocen su odio al pueblo español».","Ideas, sin fondo · contra el PSOE","#7a7266"],
+ i4: ["elespanolcom","EL ESPAÑOL","12 ene 2026",214,"Café amargo por ley: el Gobierno obligará a que las máquinas lo sirvan sin azúcar y limitará los gramos a añadir","Ideas, sin fondo · contra el PSOE","#7a7266"],
 };
+const qa0 = s => Array.from(document.querySelectorAll(s));
 function tarjeta(k){const [logo,nom,fecha,rt,txt,et,col]=EJ[k];
   return `<div class="ej" id="ej-${k}"><div class="who"><img src="../logos/${logo}.webp"><div><b>${nom}</b><span>${fecha}</span></div></div><p class="txt">${txt}</p><div class="pie"><span class="et" style="background:${col}">${et}</span><span>${rt.toLocaleString('es-ES')} RT</span></div></div>`;}
-document.querySelector("#ejs3").innerHTML = ["r1","r2","r3","r4","r5","r6","r7"].map(tarjeta).join("");
+document.querySelector("#ejs3").innerHTML = [1,2,3,4,5,6,7].map(k => tarjeta("r"+k+"a") + tarjeta("r"+k+"b")).join("");
+qa0("#ejs3 .ej").forEach((el, k) => el.classList.add(k % 2 ? "b" : "a"));
 document.querySelector("#ejs7").innerHTML = ["ml1","ml2","h1","h2"].map(tarjeta).join("");
-document.querySelector("#ejs8").innerHTML = ["i1","i2","i3"].map(tarjeta).join("");
+document.querySelector("#ejs8").innerHTML = ["i1","i2","i3","i4"].map(tarjeta).join("");
 
+// segundo en que empieza el trozo k del subtítulo de la frase i
+function trozo(i, k){const tr = SUBS[i].split("|").map(x => x.replace(/<[^>]+>/g, "").length), suma = tr.reduce((a, b) => a + b, 0);
+  return VO[i].t0 + (VO[i].t1 - VO[i].t0) * tr.slice(0, k).reduce((a, b) => a + b, 0) / suma;}
 const tl = gsap.timeline({paused:true});
 const q = s => document.querySelector(s), qa = s => Array.from(document.querySelectorAll(s));
 function fmt(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
@@ -365,7 +389,8 @@ rungs.forEach((r, k) => {
   const a = L(7 + k, 0), b = k < 6 ? L(8 + k, -.3) : L(14, -.3);
   tl.to(r,{opacity:1,scale:1.03,duration:.3},a);
   if (k < 6) tl.to(r,{opacity:.55,scale:1,duration:.3},b);
-  ejemplo("r" + (k + 1), a + .6, b + .3);
+  ejemplo("r" + (k + 1) + "a", trozo(7 + k, 1), b + .3);
+  ejemplo("r" + (k + 1) + "b", trozo(7 + k, 2), b + .3);
 });
 tl.to(rungs,{opacity:1,scale:1,duration:.4},L(14,-.2));
 tl.from("#ladoA, #ladoB",{opacity:0,duration:.4},L(14,.2));
@@ -400,9 +425,9 @@ ejemplo("h1", L(28,.2), F(28,.62)); ejemplo("h2", F(28,.62));
 qa("#s8 .ir").forEach((el,i)=>tl.from(el,{opacity:0,x:-60,duration:.4},F(29,.5)+i*.2));
 tl.from("#s8 .escala",{opacity:0,duration:.4},F(29,.5)+1.3);
 qa("#s8 .tr i").forEach((el,i)=>tl.to(el,{width:(+el.dataset.w*2)+"%",duration:.8,ease:"power3.out"},L(30,.3)+i*.2));
-tl.to("#s8 .ib, #s8foot",{opacity:0,duration:.4},L(31,-.2));
+tl.to("#s8 .ib, #s8foot, #s8 .h2",{opacity:0,duration:.4},L(31,-.2));
 tl.set("#ejs8",{opacity:1},L(31,0));
-qa("#ejs8 .ej").forEach((el,i)=>tl.from(el,{opacity:0,y:40,duration:.45,ease:"power3.out"},F(31,[.12,.42,.72][i])));
+qa("#ejs8 .ej").forEach((el,i)=>tl.from(el,{opacity:0,y:40,duration:.45,ease:"power3.out"},trozo(31,i+1)));
 // S9 cierre (frases 32 y 33)
 tl.from("#s9 .h1",{y:60,opacity:0,duration:.7,ease:"expo.out"},L(32,.2));
 tl.to("#m9",{backgroundSize:"100% 40%",duration:.7,ease:"power2.inOut"},F(32,.85));

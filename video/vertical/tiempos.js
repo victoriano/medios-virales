@@ -60,217 +60,217 @@ window.VO = [
 "i": 7,
 "escena": "s3",
 "t0": 72.39,
-"t1": 89.59,
-"texto": "Arriba, las críticas a sus ideas: qué haría con el país, y si funcionaría. Por ejemplo, El Plural, con datos del Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB entre dos mil veintidós y dos mil veinticuatro. Frente al discurso de Vox.",
+"t1": 94.15,
+"texto": "Arriba, las críticas a sus ideas: qué haría con el país, y si funcionaría. Contra Vox, El Plural cita al Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB. Contra el Gobierno, okdiario critica que Sanidad no financie un fármaco contra el alzhéimer que cuesta cuarenta y cinco mil euros al año.",
 "clip": "vo08.mp3"
 },
 {
 "i": 8,
 "escena": "s3",
-"t0": 90.14,
-"t1": 100.22,
-"texto": "Segundo, la gestión: cómo lo hizo. El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama.",
+"t0": 94.7,
+"t1": 116.38,
+"texto": "Segundo, la gestión: cómo lo hizo. Contra el PP, El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama. Contra el Gobierno, El Mundo recoge que, según la OCDE, los impuestos sobre el trabajo suben más que los salarios.",
 "clip": "vo09.mp3"
 },
 {
 "i": 9,
 "escena": "s3",
-"t0": 100.77,
-"t1": 111.4,
-"texto": "Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Como el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos».",
+"t0": 116.93,
+"t1": 135.65,
+"texto": "Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Contra el Gobierno, el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos». Contra el PP, Sánchez en Hoy por Hoy: lo del fiscal general es «una operación».",
 "clip": "vo10.mp3"
 },
 {
 "i": 10,
 "escena": "s3",
-"t0": 111.95,
-"t1": 119.53,
-"texto": "Cuarto, la corrupción. La SER informa de que Vox ha desviado casi trece millones de euros a la fundación que preside Abascal.",
+"t0": 136.2,
+"t1": 151.72,
+"texto": "Cuarto, la corrupción. Contra Vox, la SER informa de que desvió casi trece millones a la fundación que preside Abascal. Contra el PSOE, Vozpópuli cuenta que Zapatero figura entre los investigados en Nueva York por colaborar con el régimen de Maduro.",
 "clip": "vo11.mp3"
 },
 {
 "i": 11,
 "escena": "s3",
-"t0": 120.08,
-"t1": 130.7,
-"texto": "Quinto, los pactos: con quién se junta cada uno. En elDiario.es, Maíllo le dice a Moreno Bonilla: «Usted es Vox sonriente, pero Vox».",
+"t0": 152.27,
+"t1": 171.07,
+"texto": "Quinto, los pactos: con quién se junta cada uno. Contra el PP, Maíllo en elDiario.es: «Usted es Vox sonriente, pero Vox». Contra el PSOE, El Español publica que Sánchez y Cerdán se reunieron en secreto con Otegi para pactar la moción de censura.",
 "clip": "vo12.mp3"
 },
 {
 "i": 12,
 "escena": "s3",
-"t0": 131.25,
-"t1": 141.57,
-"texto": "Sexto, el partido y las elecciones: peleas internas y encuestas. Como Page pidiendo a Sánchez elecciones ya, en El Español.",
+"t0": 171.62,
+"t1": 188.1,
+"texto": "Sexto, el partido y las elecciones: peleas internas y encuestas. Contra el PSOE, Page pidiendo a Sánchez elecciones ya, en El Español. Contra Vox, en Antena 3, un dirigente que deja el partido denunciando prácticas «cuasi mafiosas».",
 "clip": "vo13.mp3"
 },
 {
 "i": 13,
 "escena": "s3",
-"t0": 142.12,
-"t1": 156.68,
-"texto": "Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Óscar Puente, en Mañaneros, sobre Ayuso: «He visto poca gente menos preparada para estar en política».",
+"t0": 188.65,
+"t1": 209.13,
+"texto": "Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Contra Ayuso, Óscar Puente en Mañaneros: «He visto poca gente menos preparada». Contra Sánchez, Libertad Digital: matricula a su hija en una universidad privada de las que él llama «chiringuitos».",
 "clip": "vo14.mp3"
 },
 {
 "i": 14,
 "escena": "s3",
-"t0": 157.23,
-"t1": 167.87,
+"t0": 209.68,
+"t1": 220.32,
 "texto": "Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.",
 "clip": "vo15.mp3"
 },
 {
 "i": 15,
 "escena": "s4",
-"t0": 169.17,
-"t1": 177.49,
+"t0": 221.62,
+"t1": 229.94,
 "texto": "Ahora, la corrupción. Comparamos mil tuits políticos que se hicieron virales con otros mil que no, del mismo medio y sobre el mismo partido.",
 "clip": "vo16.mp3"
 },
 {
 "i": 16,
 "escena": "s4",
-"t0": 178.04,
-"t1": 184.73,
+"t0": 230.49,
+"t1": 237.18,
 "texto": "En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.",
 "clip": "vo17.mp3"
 },
 {
 "i": 17,
 "escena": "s4",
-"t0": 185.28,
-"t1": 194.88,
+"t0": 237.73,
+"t1": 247.33,
 "texto": "Y cuanto más se comparte un tuit, más pesa. En los que pasan de mil retuits… ya es la mitad.",
 "clip": "vo18.mp3"
 },
 {
 "i": 18,
 "escena": "s5",
-"t0": 196.18,
-"t1": 200.34,
+"t0": 248.63,
+"t1": 252.79,
 "texto": "¿Quiere decir eso que castigamos los argumentos? Pues no.",
 "clip": "vo19.mp3"
 },
 {
 "i": 19,
 "escena": "s5",
-"t0": 200.89,
-"t1": 210.72,
+"t0": 253.34,
+"t1": 263.17,
 "texto": "Fíjate en las críticas de ideas y de gestión. De las que no se hacen virales, el cuarenta y tres por ciento aporta cifras o hechos. De las virales, el cincuenta y tres.",
 "clip": "vo20.mp3"
 },
 {
 "i": 20,
 "escena": "s5",
-"t0": 211.27,
-"t1": 218.71,
+"t0": 263.72,
+"t1": 271.16,
 "texto": "O sea, los datos no restan. Lo que premiamos al compartir… es el escándalo.",
 "clip": "vo21.mp3"
 },
 {
 "i": 21,
 "escena": "s6",
-"t0": 220.01,
-"t1": 230.57,
+"t0": 272.46,
+"t1": 283.02,
 "texto": "Y no todos los medios hacen lo mismo. Unos destapan corrupción con exclusivas propias: El Español tuvo cuarenta y una que se hicieron virales en un año.",
 "clip": "vo22.mp3"
 },
 {
 "i": 22,
 "escena": "s6",
-"t0": 231.12,
-"t1": 240.0,
+"t0": 283.57,
+"t1": 292.45,
 "texto": "Otros vigilan la gestión: cribados de cáncer que no se hicieron, o trenes que no caben por los túneles. Las dos cosas hacen falta.",
 "clip": "vo23.mp3"
 },
 {
 "i": 23,
 "escena": "s6",
-"t0": 240.55,
-"t1": 251.32,
+"t0": 293.0,
+"t1": 303.77,
 "texto": "Pero falta una tercera: medios que debatan las ideas de cada partido, con datos y alternativas. Ahí no encontramos a casi nadie.",
 "clip": "vo24.mp3"
 },
 {
 "i": 24,
 "escena": "s7",
-"t0": 252.62,
-"t1": 262.3,
+"t0": 305.07,
+"t1": 314.75,
 "texto": "Las malas prácticas también se pueden medir, y con la misma vara a los dos lados. Comparemos dos programas de tele, en los mismos meses.",
 "clip": "vo25.mp3"
 },
 {
 "i": 25,
 "escena": "s7",
-"t0": 262.85,
-"t1": 276.37,
+"t0": 315.3,
+"t1": 328.82,
 "texto": "Malas Lenguas, en la tele pública, va contra un solo bloque en el setenta y siete por ciento de sus críticas. Y es el que más ataca a personas: un catorce por ciento.",
 "clip": "vo26.mp3"
 },
 {
 "i": 26,
 "escena": "s7",
-"t0": 276.92,
-"t1": 289.08,
+"t0": 329.37,
+"t1": 341.53,
 "texto": "Por ejemplo, cuando recoge al juez Castro diciendo que Ayuso «nació ya pasada de rosca». Aunque también trae casos con datos, como la mujer que murió en Sevilla tras ir doce veces a urgencias.",
 "clip": "vo27.mp3"
 },
 {
 "i": 27,
 "escena": "s7",
-"t0": 289.63,
-"t1": 300.88,
+"t0": 342.08,
+"t1": 353.33,
 "texto": "Horizonte, en Cuatro, va contra un solo bloque en el noventa y tres por ciento, y descalifica sin argumentar el doble. Eso sí: cuando argumenta, trae más datos.",
 "clip": "vo28.mp3"
 },
 {
 "i": 28,
 "escena": "s7",
-"t0": 301.43,
-"t1": 316.55,
+"t0": 353.88,
+"t1": 369.0,
 "texto": "Descalificar sin argumentar es, por ejemplo, la frase «nosotros estábamos por la ideología, y otros estaban por la pasta», sin más. Y aportar datos, que el ADIF reconoce un carril de la vía sin certificado.",
 "clip": "vo29.mp3"
 },
 {
 "i": 29,
 "escena": "s8",
-"t0": 317.85,
-"t1": 326.57,
+"t0": 370.3,
+"t1": 379.02,
 "texto": "Y la última pregunta. Contando los cincuenta y seis medios, ¿cuánto dedican a criticar ideas en sus tuits virales?",
 "clip": "vo30.mp3"
 },
 {
 "i": 30,
 "escena": "s8",
-"t0": 327.12,
-"t1": 341.2,
+"t0": 379.57,
+"t1": 393.65,
 "texto": "De media, una de cada ocho críticas. Ni el que más, Europa Press, pasa de una de cada cinco. El peldaño de arriba de la escalera… está casi vacío.",
 "clip": "vo31.mp3"
 },
 {
 "i": 31,
 "escena": "s8",
-"t0": 341.75,
-"t1": 359.27,
-"texto": "Y cuando lo hacen, suena así. El Plural llama estafa a la clase media al plan fiscal de Feijóo. Vozpópuli cuenta que Vox votó en contra de proteger a los agricultores frente a Mercosur. Y Mañaneros, que el PP votará contra revalorizar las pensiones.",
+"t0": 394.2,
+"t1": 431.24,
+"texto": "Y cuando lo hacen, muchas veces es sin entrar al fondo. En Malas Lenguas, Gonzalo Miró resume la política del PP en sanidad y educación con un «el resto, que se joda». El Plural llama estafa al plan fiscal de Feijóo. En okdiario, Vox dice que quieren dar papeles a quien lleve cinco minutos en España. Y El Español despacha una norma de salud como «café amargo por ley». Titulares, no análisis.",
 "clip": "vo32.mp3"
 },
 {
 "i": 32,
 "escena": "s9",
-"t0": 360.57,
-"t1": 375.61,
+"t0": 432.54,
+"t1": 447.58,
 "texto": "Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros… con cada retuit.",
 "clip": "vo33.mp3"
 },
 {
 "i": 33,
 "escena": "s9",
-"t0": 376.16,
-"t1": 385.92,
+"t0": 448.13,
+"t1": 457.89,
 "texto": "¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.",
 "clip": "vo34.mp3"
 }
 ];
-window.TOTAL = 388.42;
+window.TOTAL = 460.39;

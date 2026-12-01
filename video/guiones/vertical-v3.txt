@@ -5,13 +5,13 @@
 [thoughtful] En el primer capítulo vimos a quién critica cada medio. En este queremos ver otra cosa... cómo lo critica.
 [conversational] Para eso hemos clasificado miles de críticas políticas que los medios publican en X, según qué le reprochan al partido.
 [conversational] Y las hemos ordenado en una escalera de siete peldaños, de lo que más habla de gobernar a lo que menos. Vamos uno a uno.
-[conversational] Arriba, las críticas a sus ideas: qué haría con el país, y si funcionaría. Por ejemplo, El Plural, con datos del Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB entre dos mil veintidós y dos mil veinticuatro. Frente al discurso de Vox.
-[conversational] Segundo, la gestión: cómo lo hizo. El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama.
-[conversational] Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Como el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos».
-[conversational] Cuarto, la corrupción. La SER informa de que Vox ha desviado casi trece millones de euros a la fundación que preside Abascal.
-[conversational] Quinto, los pactos: con quién se junta cada uno. En elDiario.es, Maíllo le dice a Moreno Bonilla: «Usted es Vox sonriente, pero Vox».
-[conversational] Sexto, el partido y las elecciones: peleas internas y encuestas. Como Page pidiendo a Sánchez elecciones ya, en El Español.
-[conversational] Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Óscar Puente, en Mañaneros, sobre Ayuso: «He visto poca gente menos preparada para estar en política».
+[conversational] Arriba, las críticas a sus ideas: qué haría con el país, y si funcionaría. Contra Vox, El Plural cita al Banco de España: los inmigrantes aportaron la mitad del crecimiento del PIB. Contra el Gobierno, okdiario critica que Sanidad no financie un fármaco contra el alzhéimer que cuesta cuarenta y cinco mil euros al año.
+[conversational] Segundo, la gestión: cómo lo hizo. Contra el PP, El Plural publica que el Gobierno de Mazón tendría a noventa mil mujeres pendientes del cribado de cáncer de mama. Contra el Gobierno, El Mundo recoge que, según la OCDE, los impuestos sobre el trabajo suben más que los salarios.
+[conversational] Tercero, las reglas del juego: el Parlamento, los jueces, la prensa. Contra el Gobierno, el vídeo de un juez que abronca a Bolaños en okdiario: «Intentan dominarnos». Contra el PP, Sánchez en Hoy por Hoy: lo del fiscal general es «una operación».
+[conversational] Cuarto, la corrupción. Contra Vox, la SER informa de que desvió casi trece millones a la fundación que preside Abascal. Contra el PSOE, Vozpópuli cuenta que Zapatero figura entre los investigados en Nueva York por colaborar con el régimen de Maduro.
+[conversational] Quinto, los pactos: con quién se junta cada uno. Contra el PP, Maíllo en elDiario.es: «Usted es Vox sonriente, pero Vox». Contra el PSOE, El Español publica que Sánchez y Cerdán se reunieron en secreto con Otegi para pactar la moción de censura.
+[conversational] Sexto, el partido y las elecciones: peleas internas y encuestas. Contra el PSOE, Page pidiendo a Sánchez elecciones ya, en El Español. Contra Vox, en Antena 3, un dirigente que deja el partido denunciando prácticas «cuasi mafiosas».
+[conversational] Y abajo del todo, los ataques personales, que hablan de la persona y no de lo que hace. Contra Ayuso, Óscar Puente en Mañaneros: «He visto poca gente menos preparada». Contra Sánchez, Libertad Digital: matricula a su hija en una universidad privada de las que él llama «chiringuitos».
 [calm] Ojo: la escalera no dice qué críticas son justas. Solo separa las que hablan de cómo gobernaría cada uno, arriba, de las que no, abajo.
 [conversational] Ahora, la corrupción. Comparamos mil tuits políticos que se hicieron virales con otros mil que no, del mismo medio y sobre el mismo partido.
 [conversational] En los tuits con menos de cien retuits, una de cada cinco críticas es de corrupción.
@@ -29,6 +29,6 @@
 [conversational] Descalificar sin argumentar es, por ejemplo, la frase «nosotros estábamos por la ideología, y otros estaban por la pasta», sin más. Y aportar datos, que el ADIF reconoce un carril de la vía sin certificado.
 [curious] Y la última pregunta. Contando los cincuenta y seis medios, ¿cuánto dedican a criticar ideas en sus tuits virales?
 [serious] De media, una de cada ocho críticas. Ni el que más, Europa Press, pasa de una de cada cinco. El peldaño de arriba de la escalera... está casi vacío.
-[conversational] Y cuando lo hacen, suena así. El Plural llama estafa a la clase media al plan fiscal de Feijóo. Vozpópuli cuenta que Vox votó en contra de proteger a los agricultores frente a Mercosur. Y Mañaneros, que el PP votará contra revalorizar las pensiones.
+[conversational] Y cuando lo hacen, muchas veces es sin entrar al fondo. En Malas Lenguas, Gonzalo Miró resume la política del PP en sanidad y educación con un «el resto, que se joda». El Plural llama estafa al plan fiscal de Feijóo. En okdiario, Vox dice que quieren dar papeles a quien lleve cinco minutos en España. Y El Español despacha una norma de salud como «café amargo por ley». [thoughtful] Titulares, no análisis.
 [thoughtful] Ese es el hueco: medios que discutan ideas y gestión, con datos y con un tono justo. Y la escalera la subimos o la bajamos nosotros... con cada retuit.
 [warm] ¿Y tú, cuál de los dos tuits del principio habrías compartido? Míralo todo en medios punto victoriano punto me.
