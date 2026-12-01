@@ -1950,10 +1950,15 @@ async function descargarImagen(nodo, nombre, titulo, subtitulo, altoFijo) {
   // la imagen lleva título arriba y la procedencia abajo, para que se entienda fuera de la web
   const anchoTexto = ancho;
   const medir = document.createElement('canvas').getContext('2d');
-  const fTit = `800 26px ${v('--f-display')}`, fSub = `400 15px ${v('--f-sans')}`, fPie = `500 12px ${v('--f-mono')}`;
+  const mixAntes = /t-mix/.test(String(titulo)), altoLinea = mixAntes ? 44 : 32;
+  const fTit = `800 ${mixAntes ? 36 : 26}px ${v('--f-display')}`, fSub = `400 15px ${v('--f-sans')}`, fPie = `500 12px ${v('--f-mono')}`;
+  // el título puede traer la palabra destacada de la cabecera (<span class="t-mix">): se dibuja
+  // con el degradado izquierda-derecha, como en la web
+  const mix = (String(titulo).match(/<span class="t-mix">(.*?)<\/span>/) || [])[1] || '';
+  titulo = String(titulo).replace(/<[^>]+>/g, '');
   medir.font = fTit; const lTit = lineasTexto(medir, titulo, anchoTexto);
   medir.font = fSub; const lSub = lineasTexto(medir, subtitulo, anchoTexto);
-  const altoCab = lTit.length * 32 + (lSub.length ? 8 + lSub.length * 21 : 0) + 18;
+  const altoCab = lTit.length * altoLinea + (lSub.length ? 8 + lSub.length * 21 : 0) + 18;
   const altoPie = 40;
   const lienzo = document.createElement('canvas');
   lienzo.width = Math.round((ancho + pad * 2) * escala);
@@ -1965,7 +1970,17 @@ async function descargarImagen(nodo, nombre, titulo, subtitulo, altoFijo) {
   ctx.textBaseline = 'top';
   let y = pad;
   ctx.fillStyle = v('--ink'); ctx.font = fTit;
-  lTit.forEach(l => { ctx.fillText(l, pad, y); y += 32; });
+  lTit.forEach(l => {
+    const i = mix ? l.indexOf(mix) : -1;
+    if (i < 0) { ctx.fillStyle = v('--ink'); ctx.fillText(l, pad, y); y += altoLinea; return; }
+    const antes = l.slice(0, i), x0 = pad + ctx.measureText(antes).width, w = ctx.measureText(mix).width;
+    ctx.fillStyle = v('--ink'); ctx.fillText(antes, pad, y);
+    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
+    g.addColorStop(0, v('--map-izq')); g.addColorStop(0.5, v('--map-izq')); g.addColorStop(0.5, v('--map-der')); g.addColorStop(1, v('--map-der'));
+    ctx.fillStyle = g; ctx.fillText(mix, x0, y);
+    ctx.fillStyle = v('--ink'); ctx.fillText(l.slice(i + mix.length), x0 + w, y);
+    y += altoLinea;
+  });
   if (lSub.length) {
     y += 8; ctx.fillStyle = v('--muted'); ctx.font = fSub;
     lSub.forEach(l => { ctx.fillText(l, pad, y); y += 21; });
@@ -1999,7 +2014,8 @@ function objetivoDescarga(clave) {
     const alto = Math.ceil(svg.getBoundingClientRect().bottom - nodo.getBoundingClientRect().top + parseFloat(getComputedStyle(nodo).paddingBottom) + 2);
     // si el gráfico ya lleva título, subtítulo y fuente dentro, la imagen no repite cabecera
     const propia = !!svg.querySelector('.cab');
-    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: propia ? '' : `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: propia ? '' : ($('#mapa-resumen') || {}).textContent || '' };
+    // encima va la pregunta de la web, con la palabra destacada en los dos colores
+    return { nodo, alto, nombre: `medios-mapa-${limpio(mapaPeriodo)}.png`, titulo: propia ? t('headline') : `${t('tabMapa')} · ${opcion('#mapa-periodo')}`, sub: propia ? '' : ($('#mapa-resumen') || {}).textContent || '' };
   }
   if (clave === 'tendencias') return { nodo: $('.td-wrap'), nombre: `medios-tendencias-${limpio(TD.medida)}-${limpio(TD.sub)}-${TD.gran}.png`, titulo: t('tdTitulo'), sub: tdTit() };
   if (clave === 'td-tabla') return { nodo: $('#td-tabla'), nombre: `medios-tendencias-tabla-${limpio(TD.medida)}-${limpio(TD.sub)}.png`, titulo: `${t('tdTitulo')} · ${t('tdTablaTitulo')}`, sub: tdTit() };
@@ -2011,12 +2027,19 @@ function iniciarDescargas() {
     const b = e.target.closest('[data-descarga]');
     if (!b || b.getAttribute('aria-busy') === 'true') return;
     b.setAttribute('aria-busy', 'true');
+    const esMapa = b.dataset.descarga === 'mapa';
+    const quietas = () => $('#mapa').getAnimations({ subtree: true }).forEach(a => a.finish());
     try {
+      // el mapa se fotografía con su lienzo completo, también desde la historia
+      if (esMapa) { mapaDescarga = true; renderMapa(); quietas(); }
       const o = objetivoDescarga(b.dataset.descarga);
       if (o && o.nodo) await descargarImagen(o.nodo, o.nombre, o.titulo, o.sub.trim(), o.alto);
     }
     catch (err) { console.error(err); alert(t('descargaError')); }
-    finally { b.removeAttribute('aria-busy'); }
+    finally {
+      if (esMapa) { mapaDescarga = false; renderMapa(); quietas(); }
+      b.removeAttribute('aria-busy');
+    }
   });
 }
 
@@ -2849,7 +2872,10 @@ function filasMapa() {
    se escala al ancho. Dentro de la escena el mapa ocupa el hueco que queda bajo
    los controles: el lienzo toma su proporción y una escala cercana a la real, para
    que textos y logos no encojan. En pantallas estrechas se desliza en horizontal. */
+// al descargar, el mapa se dibuja un momento con su lienzo completo (título, subtítulo y fuente)
+let mapaDescarga = false;
 function lienzoMapa() {
+  if (mapaDescarga) { const s = $('#mapa'); if (s) s.style.maxWidth = ''; return { W: 1000, H: 620 }; }
   const wrap = $('.panel-mapa .chart-wrap');
   const enEscena = wrap && relatoActivo && !$('#relato').classList.contains('is-libre') && currentView === 'mapa';
   const svgMapa = $('#mapa');
