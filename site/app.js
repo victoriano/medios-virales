@@ -82,6 +82,7 @@ const I18N = {
     mapaPieTipo: nombre => `solo se dibujan las cuentas de tipo «${nombre}». Televisión agrupa cadenas y sus informativos; los programas van aparte porque no son un medio sino un espacio dentro de una cadena.`,
     mapaPeriodoAll: 'Serie completa',
     mapaPeriodoXV: 'XV Legislatura',
+    mapaPeriodoCampana: 'Campaña 29N (5 oct a 27 nov)',
     mapaSerieAmbas: 'Comparar todos y 100 RT o más',
     mapaSeriePub: 'Todos los tuits',
     mapaSerieViral: '100 RT o más',
@@ -200,6 +201,8 @@ const I18N = {
     ticDerechaN: (n) => n === 10 ? '10 de cada 10' : n === 0 ? '0' : `${n} de cada 10`,
     periodoTodo: 'serie completa',
     periodoXV: 'XV Legislatura',
+    periodoCampana: 'campaña del 29N, del 5 de octubre al 27 de noviembre de 2026',
+    periodoCampanaCorto: 'campaña 29N',
     mapaPieTam: 'Tamaño',
     mapaPieAro: 'Aro',
     mapaPieIzq: 'izquierda',
@@ -408,6 +411,7 @@ const I18N = {
     mapaPieTipo: nombre => `only accounts of type “${nombre}” are drawn. Television groups channels and their news desks; programmes are listed separately because they are a slot within a channel, not an outlet.`,
     mapaPeriodoAll: 'Full series',
     mapaPeriodoXV: 'XV Legislature',
+    mapaPeriodoCampana: '29N campaign (5 Oct to 27 Nov)',
     mapaSerieAmbas: 'Compare all and 100+ RT',
     mapaSeriePub: 'All tweets',
     mapaSerieViral: '100+ RT',
@@ -526,6 +530,8 @@ const I18N = {
     ticDerechaN: (n) => n === 10 ? '10 out of 10' : n === 0 ? '0' : `${n} out of 10`,
     periodoTodo: 'full series',
     periodoXV: 'XV Legislature',
+    periodoCampana: '29N election campaign, 5 October to 27 November 2026',
+    periodoCampanaCorto: '29N campaign',
     mapaPieTam: 'Size',
     mapaPieAro: 'Ring',
     mapaPieIzq: 'left',
@@ -1155,7 +1161,7 @@ function prefetchMedio(meta) {
 
 /* ---------- navegación ---------- */
 const VIEWS = ['ranking', 'tendencias', 'mapa', 'medio', 'contenidos', 'metodo'];
-const PERIODOS_VALIDOS = ['todo', 'xv', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+const PERIODOS_VALIDOS = ['todo', 'xv', 'campana', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
 let currentView = 'mapa';
 let vistaPrevia = 'mapa';
 function show(v) {
@@ -2694,7 +2700,7 @@ function polDe(handle) {
   return mediosPeriodo().find(r => r.handle.toLowerCase() === (handle || '').toLowerCase());
 }
 const periodoTxt = () => ({
-  todo: t('periodoTodo'), xv: t('periodoXV'),
+  todo: t('periodoTodo'), xv: t('periodoXV'), campana: t('periodoCampana'),
   2018: '2018', 2019: '2019', 2020: '2020', 2021: '2021', 2022: '2022',
   2023: '2023', 2024: '2024', 2025: '2025', 2026: '2026'
 });
@@ -2946,7 +2952,8 @@ function renderMapa() {
     g += `<line class="${c}" x1="${x}" x2="${x}" y1="${M.t}" y2="${H - M.b}"></line>`;
     g += `<text class="${c}" x="${x}" y="${H - M.b + 21}" text-anchor="middle">${txt}</text>`;
   });
-  const tituloPeriodo = periodoTxt()[mapaPeriodo] || mapaPeriodo;
+  // en el eje vertical, el nombre corto del periodo: el largo no cabe en el título girado
+  const tituloPeriodo = mapaPeriodo === 'campana' ? t('periodoCampanaCorto') : periodoTxt()[mapaPeriodo] || mapaPeriodo;
   const tituloY = mapaEjeY === 'con_lado' ? tm('axisYTitle', tituloPeriodo) : t('varTitulo', mapaEjeY, mapaPartido, tituloPeriodo);
   // título del eje vertical, girado junto a su escala
   const yMedioEje = (M.t + H - M.b) / 2;
@@ -3125,7 +3132,8 @@ function renderMapa() {
     const fecha = f => f ? new Date(f + 'T12:00:00').toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' }) : '';
     const ven = INDEX.ventana || {};
     const titulo = mapaPartido ? t('mapaTituloP', mapaPartido, nf(dibujados), mapaFiltro) : t('mapaTitulo', nf(dibujados), mapaFiltro);
-    const sub = `${tituloPeriodo.charAt(0).toUpperCase()}${tituloPeriodo.slice(1)}. ${res.join(' ')}`;
+    const largo = periodoTxt()[mapaPeriodo] || tituloPeriodo;
+    const sub = `${largo.charAt(0).toUpperCase()}${largo.slice(1)}. ${res.join(' ')}`;
     const lineas = (texto, porLinea) => {
       const out = []; let act = '';
       for (const p of String(texto).split(/\s+/)) {
